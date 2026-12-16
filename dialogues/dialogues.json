@@ -2,70 +2,76 @@
   "carte_intro": {
     "nom": "Narrateur",
     "lignes": [
-      "Bienvenue ! Trois lieux t'attendent : le marché, la rivière et la colline.",
-      "Déplace-toi avec les flèches ou ZQSD. Appuie sur E pour parler ou agir.",
-      "Commence par le marché."
+      "Oryn se réveille contre un arbre. La pluie l'a emportée loin de chez elle.",
+      "Un cri vient des herbes... Déplace-toi avec les flèches ou ZQSD, E pour agir."
     ]
   },
-  "marche_arrivee": {
+  "laby_arrivee": {
     "nom": "Narrateur",
     "lignes": [
-      "Le marché est en pleine effervescence.",
-      "Rado semble avoir besoin d'aide pour trier sa marchandise."
+      "Un labyrinthe d'herbe. Quelqu'un pleure à l'entrée."
     ]
   },
-  "marche_rado": {
-    "nom": "Rado",
+  "frog": {
+    "nom": "Mama Frog",
     "lignes": [
-      "Bonjour ! Mes paniers sont tous mélangés.",
-      "Va voir la borne « Défi » : trie les fruits mûrs à gauche, les abîmés à droite."
+      "Mon petit Rakoto s'est perdu avec la pluie ! Quel drame !",
+      "Va à la borne « Défi » et ramène-le-moi."
     ]
   },
-  "marche_rado_apres": {
-    "nom": "Rado",
+  "frog_apres": {
+    "nom": "Mama Frog",
     "lignes": [
-      "Merci, tu m'as sauvé la matinée !",
-      "Prends cette clé de bois. Elle ouvrira le chemin de la rivière."
+      "Mon Rakoto ! Merci !",
+      "Prends cette carte, elle mène au sable."
     ],
-    "donne_objet": "Clé de bois"
+    "donne_objet": "Carte",
+    "pose_drapeau": "a_carte"
   },
-  "riviere_arrivee": {
+  "sable_arrivee": {
     "nom": "Narrateur",
     "lignes": [
-      "L'eau coule doucement. Soa pêche sur la berge."
+      "Le ventre d'Oryn gargouille. Devant elle, du sable mouvant."
     ]
   },
-  "riviere_soa": {
-    "nom": "Soa",
+  "vitsika": {
+    "nom": "Vitsika",
     "lignes": [
-      "Les poissons ne mordent plus. Peux-tu m'aider à trier mes prises ?"
+      "Faim ? La maison des Rabbits est au fond du jardin.",
+      "Attention au sable mouvant ! Retiens le bon côté."
     ]
   },
-  "riviere_soa_apres": {
-    "nom": "Soa",
+  "rabbit": {
+    "nom": "Famille Rabbit",
     "lignes": [
-      "Bravo ! Voici une plume de héron, un porte-bonheur.",
-      "Tojo t'attend en haut de la colline."
+      "Oh, une visiteuse ! Traverse d'abord, la borne est là."
+    ]
+  },
+  "rabbit_apres": {
+    "nom": "Famille Rabbit",
+    "lignes": [
+      "Mange, mange ! Et méfie-toi de la toile sur ta route."
     ],
-    "donne_objet": "Plume de héron"
+    "pose_drapeau": "a_mange"
   },
-  "colline_arrivee": {
+  "conduit_arrivee": {
     "nom": "Narrateur",
     "lignes": [
-      "Le vent souffle fort au sommet. Tojo regarde l'horizon."
+      "Le conduit d'aération. Oryn est collée à une toile !"
     ]
   },
-  "colline_tojo": {
-    "nom": "Tojo",
+  "bitsi": {
+    "nom": "Bitsi",
     "lignes": [
-      "Tu as fait un long chemin. Un dernier défi, et l'histoire est complète."
+      "Trois énigmes... Une seule erreur et je te mange.",
+      "Va à la borne « Défi »."
     ]
   },
-  "colline_tojo_apres": {
-    "nom": "Tojo",
+  "bitsi_apres": {
+    "nom": "Bitsi",
     "lignes": [
-      "Tu as réuni tous les indices.",
-      "Voici la fin de cet exemple. À vous d'écrire la vraie histoire !"
+      "Grr... Je te détache.",
+      "Au bout du conduit, voici la porte de ta maison. FIN"
     ],
     "pose_drapeau": "fin_jeu"
   }

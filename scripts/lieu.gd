@@ -21,6 +21,8 @@ extends Node2D
 @export var dialogue_arrivee := ""
 @export_file("*.tscn") var minijeu_scene := ""
 @export var minijeu_nom := ""
+## Faux : le joueur parle d'abord au personnage puis utilise la borne.
+@export var lancement_auto := true
 @export var taille_ecran := Vector2(1280, 720)
 
 var _label_hud: Label
@@ -45,7 +47,7 @@ func _sequence_arrivee() -> void:
 	if dialogue_arrivee != "" and not GameState.a_drapeau("vu_" + nom_lieu):
 		GameState.poser_drapeau("vu_" + nom_lieu)
 		await Dialogue.jouer(dialogue_arrivee)
-	if minijeu_scene != "" and not GameState.minijeu_tente(minijeu_nom):
+	if lancement_auto and minijeu_scene != "" and not GameState.minijeu_tente(minijeu_nom):
 		lancer_minijeu()
 
 
