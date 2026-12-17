@@ -38,8 +38,6 @@ func _on_body_entered(corps: Node2D) -> void:
 
 
 func _draw() -> void:
-	var rect := Rect2(-taille / 2.0, taille)
-	draw_rect(rect, Color(0.13, 0.18, 0.46, 0.18))
-	draw_rect(rect, Color("222E76"), false, 3.0)
-	draw_string(ThemeDB.fallback_font, Vector2(-taille.x / 2.0, 8), libelle,
-			HORIZONTAL_ALIGNMENT_CENTER, taille.x, 24, Color("222E76"))
+	# Les portes, panneaux et chemins sont dessinés dans les maquettes.
+	# L'Area2D et sa CollisionShape2D restent inchangées.
+	pass
