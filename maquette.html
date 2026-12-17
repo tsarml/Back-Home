@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORYN — Prototype Jouable Pixel Art</title>
+  <style>
+    :root {
+      --bg-dark: #3d5245;
+      --sage-dark: #5c7a67;
+      --sage-mid: #7d9e85;
+      --moss-light: #a7c989;
+      --grass-bright: #b8d88e;
+      --sand-beige: #e6d7b9;
+      --sand-shadow: #cbb692;
+      --wood-brown: #8c6249;
+      --outline: #36453b;
+      --ui-bg: #f4ebd9;
+      --ui-border: #5c7a67;
+      --text-main: #2d3b32;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    #game-wrapper {
+      position: relative;
+      width: 800px;
+      height: 600px;
+      border: 6px solid var(--outline);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      background-color: var(--sage-mid);
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 800px;
+      height: 600px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* --- HUD & UI --- */
+    .pixel-box {
+      background: var(--ui-bg);
+      border: 4px solid var(--outline);
+      box-shadow: inset 0 0 0 3px var(--sand-shadow);
+    }
+
+    .pixel-btn {
+      background: var(--moss-light);
+      color: var(--text-main);
+      border: 3px solid var(--outline);
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--outline);
+      transition: transform 0.05s;
+    }
+
+    .pixel-btn:hover {
+      background: var(--grass-bright);
+    }
+
+    .pixel-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--outline);
+    }
+
+    .pixel-btn.secondary {
+      background: var(--sand-beige);
+    }
+
+    /* Top HUD */
+    #hud {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    #hud > * {
+      pointer-events: auto;
+    }
+
+    #scene-badge {
+      padding: 6px 12px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    #hud-right {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .quest-dots {
+      display: flex;
+      gap: 6px;
+      padding: 6px 10px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--outline);
+      background: var(--sand-shadow);
+    }
+
+    .dot.done {
+      background: #86c269;
+    }
+
+    #map-btn {
+      display: none;
+      padding: 6px 12px;
+      font-size: 13px;
+      background: #f2d488;
+    }
+
+    /* Dialogue Box */
+    #dialogue-box {
+      position: absolute;
+      bottom: 16px;
+      left: 24px;
+      right: 24px;
+      min-height: 135px;
+      padding: 14px 18px;
+      display: none;
+      gap: 16px;
+      align-items: flex-start;
+      z-index: 20;
+    }
+
+    #dialogue-portrait {
+      width: 72px;
+      height: 72px;
+      border: 3px solid var(--outline);
+      background: var(--sage-mid);
+      flex-shrink: 0;
+      image-rendering: pixelated;
+    }
+
+    #dialogue-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 96px;
+    }
+
+    #dialogue-speaker {
+      font-weight: bold;
+      font-size: 15px;
+      color: var(--wood-brown);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    #dialogue-text {
+      font-size: 15px;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    #dialogue-prompt {
+      align-self: flex-end;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--sage-dark);
+      margin-top: 8px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.3; }
+    }
+
+    /* Quiz Choices inside Dialogue */
+    #quiz-choices {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quiz-option {
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 14px;
+      background: var(--sand-beige);
+      border: 2px solid var(--outline);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+    }
+
+    .quiz-option:hover {
+      background: var(--moss-light);
+    }
+
+    /* Quicksand Controls Overlay */
+    #quicksand-controls {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      gap: 24px;
+      z-index: 15;
+    }
+
+    /* Overlays (Title, Map, Controls, End Screens) */
+    .overlay-screen {
+      position: absolute;
+      inset: 0;
+      background: rgba(45, 59, 50, 0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 30;
+      padding: 24px;
+    }
+
+    .modal-card {
+      max-width: 540px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .modal-card h1 {
+      font-size: 46px;
+      margin: 0 0 8px 0;
+      letter-spacing: 6px;
+      color: var(--wood-brown);
+      text-shadow: 3px 3px 0 var(--sand-shadow);
+    }
+
+    .modal-card h2 {
+      margin-top: 0;
+      color: var(--wood-brown);
+    }
+
+    .modal-card p {
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    /* Map Grid Visual */
+    .map-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 16px auto;
+      padding: 14px;
+      background: var(--sand-beige);
+      border: 3px solid var(--outline);
+      width: fit-content;
+    }
+
+    .map-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .map-cell {
+      width: 44px;
+      height: 32px;
+      border: 2px solid var(--outline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-cell.safe {
+      background: var(--moss-light);
+      color: var(--text-main);
+    }
+
+    .map-cell.danger {
+      background: var(--sand-shadow);
+      color: #8c5849;
+    }
+
+    /* Interaction Hint Bubble */
+    #interact-hint {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      display: none;
+      z-index: 12;
+    }
+  </style>
+</head>
+<body>
+
+<div id="game-wrapper">
+  <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" style="display: none;">
+    <div id="scene-badge" class="pixel-box">1. L'Orée du Jardin</div>
+    <div id="hud-right">
+      <button id="map-btn" class="pixel-btn" onclick="toggleMap(true)">🗺️ Carte</button>
+      <div class="quest-dots pixel-box">
+        <span>Épreuves :</span>
+        <div id="dot-1" class="dot" title="Labyrinthe"></div>
+        <div id="dot-2" class="dot" title="Sables mouvants"></div>
+        <div id="dot-3" class="dot" title="Conduit de Bitsi"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="interact-hint" class="pixel-box">Appuyez sur [E] pour interagir</div>
+
+  <!-- Quicksand Step Controls -->
+  <div id="quicksand-controls">
+    <button class="pixel-btn" onclick="chooseQuicksand('left')">⬅️ Case de Gauche</button>
+    <button class="pixel-btn" onclick="chooseQuicksand('right')">Case de Droite ➡️</button>
+  </div>
+
+  <!-- Dialogue Box -->
+  <div id="dialogue-box" class="pixel-box">
+    <canvas id="dialogue-portrait" width="24" height="24"></canvas>
+    <div id="dialogue-content">
+      <div>
+        <div id="dialogue-speaker">Narrateur</div>
+        <p id="dialogue-text"></p>
+        <div id="quiz-choices"></div>
+      </div>
+      <div id="dialogue-prompt">[ESPACE] ou Clic pour continuer ▼</div>
+    </div>
+  </div>
+
+  <!-- Title Screen -->
+  <div id="title-screen" class="overlay-screen" style="display: flex;">
+    <div class="modal-card pixel-box">
+      <h1>ORYN</h1>
+      <p style="font-style: italic; color: var(--sage-dark); margin-top: 0;">Une minuscule aventure au cœur d'un jardin géant</p>
+      <p>Emportée par une pluie torrentielle, Oryn doit traverser trois épreuves périlleuses pour retrouver le seuil de sa maison.</p>
+      <div class="btn-row">
+        <button class="pixel-btn" onclick="startGame()">JOUER</button>
+        <button class="pixel-btn secondary" onclick="toggleControls(true)">COMMANDES</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls Modal -->
+  <div id="controls-screen" class="overlay-screen">
+    <div class="modal-card pixel-box">
+      <h2>COMMANDES</h2>
+      <p><strong>Z / Q / S / D</strong> ou <strong>Flèches</strong> : Déplacer Oryn</p>
+      <p><strong>E</strong> : Interagir avec les personnages et objets</p>
+      <p><strong>ESPACE</strong> (ou Clic) : Passer les dialogues</p>
+      <p><strong>M</strong> : Ouvrir la carte (une fois obtenue)</p>
+      <div class="btn-row">
+        <button class="pixel-btn" onclick="toggleControls(false)">RETOUR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map Modal -->
+  <div id="map-screen" class="overlay-screen">
+    <div class="modal-card pixel-box">
+      <h2>CARTE DE LA GRENOUILLE</h2>
+      <p>Chemin sûr à travers le champ de sables mouvants (de bas en haut) :</p>
+      <div class="map-diagram">
+        <div class="map-row"><span>Étape 5 :</span><div class="map-cell safe">GAUCHE</div><div class="map-cell danger">✕</div></div>
+        <div class="map-row"><span>Étape 4 :</span><div class="map-cell safe">GAUCHE</div><div class="map-cell danger">✕</div></div>
+        <div class="map-row"><span>Étape 3 :</span><div class="map-cell danger">✕</div><div class="map-cell safe">DROITE</div></div>
+        <div class="map-row"><span>Étape 2 :</span><div class="map-cell safe">GAUCHE</div><div class="map-cell danger">✕</div></div>
+        <div class="map-row"><span>Étape 1 :</span><div class="map-cell danger">✕</div><div class="map-cell safe">DROITE</div></div>
+      </div>
+      <p style="font-size: 13px; color: var(--wood-brown);">Mémorise bien l'ordre : Droite, Gauche, Droite, Gauche, Gauche !</p>
+      <div class="btn-row">
+        <button class="pixel-btn" onclick="toggleMap(false)">FERMER LA CARTE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameover-screen" class="overlay-screen">
+    <div class="modal-card pixel-box">
+      <h2 style="color: #9e3d32; font-size: 28px;">ÉCHEC DE L'ÉPREUVE</h2>
+      <p id="gameover-reason">Oryn s'est enfoncée dans les sables mouvants...</p>
+      <div class="btn-row">
+        <button class="pixel-btn" onclick="retryCurrentScene()">RECOMMENCER L'ÉTAPE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victory-screen" class="overlay-screen">
+    <div class="modal-card pixel-box">
+      <h2 style="font-size: 28px;">BRAVO !</h2>
+      <p><strong>Tu as réussi à retrouver ton chemin !</strong><br>Après toutes ces aventures, Oryn est enfin rentrée chez elle.</p>
+      <div class="btn-row">
+        <button class="pixel-btn" onclick="resetFullGame()">REJOUER</button>
+        <button class="pixel-btn secondary" onclick="quitToTitle()">QUITTER</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+
+// --- PALETTE FIDÈLE À L'IMAGE DE RÉFÉRENCE ---
+const PAL = {
+  hedgeDark: '#5c7a67',
+  hedgeMid: '#7d9e85',
+  hedgeLight: '#9ebc99',
+  grassBase: '#b6d687',
+  grassShade: '#9cc273',
+  grassLight: '#cbe49e',
+  dirt: '#e8d7b9',
+  dirtBorder: '#c4af8b',
+  wood: '#8f6349',
+  woodDark: '#63412e',
+  outline: '#36453b',
+  berry: '#e8a268',
+  mushroomCap: '#e6dcc8',
+  mushroomStem: '#b8a890',
+  orynHair: '#7a4936',
+  orynDress: '#d96b52',
+  orynSkin: '#f7d7be',
+  frog: '#6ea858',
+  frogBelly: '#d8e6a8',
+  ant: '#5c3a32',
+  rabbit: '#f2ece1',
+  spider: '#3b3340',
+  spiderEye: '#e06358',
+  ventMetal: '#6e7a78',
+  ventDark: '#363d3c',
+  web: '#e8edea'
+};
+
+// --- ÉTAT GLOBAL DU JEU ---
+const gameState = {
+  started: false,
+  scene: 1, // 1: Intro, 2: Maze, 3: Quicksand, 4: Rabbits, 5: Bitsi, 6: Home
+  progress: {
+    mazeDone: false,
+    hasTadpole: false,
+    hasMap: false,
+    quicksandDone: false,
+    rabbitsFed: false,
+    bitsiDone: false
+  },
+  dialogueActive: false,
+  dialogueQueue: [],
+  currentDialogue: null,
+  quizMode: false,
+  quizStep: 0,
+  quicksand: {
+    active: false,
+    step: 0,
+    path: ['right', 'left', 'right', 'left', 'left'],
+    sinking: false,
+    sinkTimer: 0
+  }
+};
+
+// --- JOUEUR (ORYN) ---
+const player = {
+  x: 384,
+  y: 440,
+  w: 24,
+  h: 24,
+  speed: 2.6,
+  dir: 'down',
+  frame: 0,
+  animTimer: 0,
+  interactAnim: 0
+};
+
+const keys = {};
+window.addEventListener('keydown', (e) => {
+  const k = e.key.toLowerCase();
+  keys[k] = true;
+
+  if (e.code === 'Space') {
+    if (gameState.dialogueActive && !gameState.quizMode) {
+      e.preventDefault();
+      advanceDialogue();
+    }
+  }
+  if (k === 'e') {
+    if (gameState.started && !gameState.dialogueActive && !gameState.quicksand.active) {
+      handleInteraction();
+    }
+  }
+  if (k === 'm') {
+    if (gameState.progress.hasMap && gameState.started) {
+      const mapEl = document.getElementById('map-screen');
+      toggleMap(mapEl.style.display !== 'flex');
+    }
+  }
+});
+window.addEventListener('keyup', (e) => {
+  keys[e.key.toLowerCase()] = false;
+});
+
+document.getElementById('dialogue-box').addEventListener('click', () => {
+  if (gameState.dialogueActive && !gameState.quizMode) {
+    advanceDialogue();
+  }
+});
+
+// --- SYSTÈME DE GRILLE & COLLISIONS ---
+// Grille 20x15 de tuiles de 40x40 px (800x600)
+const TILE = 40;
+let currentMap = [];
+let npcs = [];
+let exits = [];
+let decorations = [];
+
+// Générateur de décorations naturelles (fleurs, touffes d'herbe, champignons)
+function generateDecorations(seedOffset) {
+  decorations = [];
+  for (let r = 1; r < 14; r++) {
+    for (let c = 1; c < 19; c++) {
+      if (currentMap[r][c] === 0 || currentMap[r][c] === 2) {
+        const hash = Math.sin(r * 17 + c * 31 + seedOffset) * 10000;
+        const val = hash - Math.floor(hash);
+        if (val < 0.14) {
+          decorations.push({ x: c * TILE + 12, y: r * TILE + 12, type: 'tuft' });
+        } else if (val < 0.22) {
+          decorations.push({ x: c * TILE + 16, y: r * TILE + 16, type: 'flower' });
+        } else if (val < 0.27) {
+          decorations.push({ x: c * TILE + 10, y: r * TILE + 14, type: 'mushroom' });
+        }
+      }
+    }
+  }
+}
+
+// --- DÉFINITION DES SCÈNES ---
+function loadScene(sceneNum) {
+  gameState.scene = sceneNum;
+  gameState.quicksand.active = false;
+  document.getElementById('quicksand-controls').style.display = 'none';
+  npcs = [];
+  exits = [];
+  decorations = [];
+
+  const badge = document.getElementById('scene-badge');
+
+  // 0 = herbe, 1 = haie/mur dense, 2 = terre claire, 3 = arbre/souche obstacle, 4 = métal conduit, 5 = grille métal
+  if (sceneNum === 1) {
+    badge.textContent = "1. Au pied du Grand Arbre";
+    currentMap = [
+      [1,1,1,1,1,1,1,1,2,2,2,1,1,1,1,1,1,1,1,1],
+      [1,0,0,0,3,0,0,0,2,2,2,0,0,3,0,0,0,0,0,1],
+      [1,0,2,2,0,0,0,0,0,2,0,0,0,0,0,2,2,0,0,1],
+      [1,0,2,2,0,0,3,0,0,0,0,0,3,0,0,2,2,0,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,3,0,0,0,2,2,2,0,0,0,2,2,0,0,0,0,3,0,1],
+      [1,0,0,0,0,2,2,2,0,0,0,2,2,0,0,0,0,0,0,1],
+      [1,0,0,3,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,1],
+      [1,0,0,0,0,0,0,0,2,2,2,0,0,0,0,0,0,0,0,1],
+      [1,0,2,2,0,0,0,0,2,2,2,0,0,0,0,2,2,0,0,1],
+      [1,0,2,2,0,3,0,0,0,0,0,0,0,3,0,2,2,0,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,0,0,0,3,0,0,0,0,0,0,0,0,0,3,0,0,0,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+    ];
+    player.x = 388;
+    player.y = 440;
+    player.dir = 'up';
+    generateDecorations(1);
+
+    exits.push({
+      x: 320, y: 0, w: 120, h: 45,
+      label: "Entrée du Labyrinthe",
+      onEnter: () => loadScene(2)
+    });
+
+    startDialogue([
+      { speaker: "Narrateur", portrait: "narrator", text: "Après cette terrible pluie, Oryn se réveille dans un endroit qui lui semble immense. Elle ne reconnaît plus le chemin de sa maison. Comment va-t-elle faire pour rentrer ?" },
+      { speaker: "Oryn", portrait: "oryn", text: "*Un cri étouffé résonne tout au nord, entre les hautes haies...*" },
+      { speaker: "Narrateur", portrait: "narrator", text: "On dirait que quelqu'un a besoin d'aide. Tu devrais aller voir ce qui se passe vers le passage au nord." }
+    ]);
+  }
+
+  else if (sceneNum === 2) {
+    badge.textContent = "2. Le Labyrinthe Verdoyant";
+    // Labyrinthe fidèle à la capture de référence
+    currentMap = [
+      [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+      [1,0,0,0,3,0,1,0,0,0,0,0,1,0,0,3,0,0,0,1],
+      [1,0,1,1,1,0,1,0,1,1,1,0,1,0,1,1,1,1,0,1],
+      [1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1],
+      [1,0,1,0,1,1,1,1,1,0,1,1,1,1,1,1,0,1,0,1],
+      [1,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,1],
+      [1,1,1,0,1,0,1,1,1,0,1,0,1,1,0,1,1,1,0,1],
+      [1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,1],
+      [1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,0,1],
+      [1,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1],
+      [1,0,1,0,1,1,1,0,1,0,1,1,1,1,1,0,1,1,1,1],
+      [1,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,2,1],
+      [1,1,1,0,1,0,1,1,1,2,1,0,1,1,1,1,1,0,2,1],
+      [1,0,0,0,0,0,0,0,2,2,2,0,0,0,0,0,0,0,2,1],
+      [1,1,1,1,1,1,1,1,2,2,2,1,1,1,1,1,1,1,1,1]
+    ];
+    player.x = 368;
+    player.y = 515;
+    player.dir = 'up';
+    generateDecorations(2);
+
+    // Mère grenouille à l'entrée
+    npcs.push({
+      id: 'frog',
+      name: 'Mère Grenouille',
+      x: 310, y: 495, w: 28, h: 28,
+      interact: () => {
+        if (gameState.progress.mazeDone) {
+          startDialogue([
+            { speaker: "Mère Grenouille", portrait: "frog", text: "Coââ ! Merci encore petite humaine. Le champ de sables mouvants se trouve juste au nord-est du labyrinthe !" }
+          ]);
+        } else if (gameState.progress.hasTadpole) {
+          startDialogue([
+            { speaker: "Mère Grenouille", portrait: "frog", text: "Mon petit têtard ! Tu l'as retrouvé sain et sauf ! Coââ, mon cœur est soulagé !" },
+            { speaker: "Mère Grenouille", portrait: "frog", text: "Pour te remercier, accepte cette vieille carte du jardin. Elle indique les pierres fermes pour traverser le champ de sables mouvants sans être engloutie." },
+            { speaker: "Narrateur", portrait: "narrator", text: "Vous avez obtenu la CARTE ! Vous pouvez la consulter à tout moment en haut à droite (ou avec la touche M). Le passage au nord-est est ouvert !" }
+          ], () => {
+            gameState.progress.mazeDone = true;
+            gameState.progress.hasMap = true;
+            updateHUD();
+            // Ouvrir le passage nord-est
+            currentMap[0][17] = 2;
+            currentMap[0][18] = 2;
+            exits.push({
+              x: 680, y: 0, w: 80, h: 45,
+              label: "Vers les Sables Mouvants",
+              onEnter: () => loadScene(3)
+            });
+          });
+        } else {
+          startDialogue([
+            { speaker: "Mère Grenouille", portrait: "frog", text: "Coââ... Snif... La pluie a emporté mon pauvre petit têtard au fond de ce labyrinthe de buissons !" },
+            { speaker: "Mère Grenouille", portrait: "frog", text: "Je suis trop grosse pour me faufiler entre les racines. S'il te plaît, retrouve-le et ramène-le-moi !" }
+          ]);
+        }
+      }
+    });
+
+    // Têtard perdu au fond du labyrinthe (haut droite)
+    if (!gameState.progress.hasTadpole && !gameState.progress.mazeDone) {
+      npcs.push({
+        id: 'tadpole',
+        name: 'Petit Têtard',
+        x: 724, y: 50, w: 20, h: 20,
+        interact: () => {
+          startDialogue([
+            { speaker: "Petit Têtard", portrait: "tadpole", text: "Bloup ! J'avais si peur tout seul derrière ces champignons ! Tu me ramènes à maman ?" },
+            { speaker: "Oryn", portrait: "oryn", text: "Ne t'inquiète pas, grimpe dans ma petite gourde d'eau fraîche, je te ramène tout de suite !" }
+          ], () => {
+            gameState.progress.hasTadpole = true;
+            npcs = npcs.filter(n => n.id !== 'tadpole');
+          });
+        }
+      });
+    }
+
+    startDialogue([
+      { speaker: "Mère Grenouille", portrait: "frog", text: "Coââ ! Au secours ! Quelqu'un m'entend ? Approche-toi et appuie sur [E] pour me parler !" }
+    ]);
+  }
+
+  else if (sceneNum === 3) {
+    badge.textContent = "3. Le Champ de Sables Mouvants";
+    currentMap = [
+      [1,1,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1,1,1],
+      [1,0,0,0,0,0,2,2,2,2,2,2,2,2,0,0,0,0,0,1],
+      [1,0,3,0,0,2,2,2,2,2,2,2,2,2,2,0,0,3,0,1],
+      [1,0,0,0,0,2,2,2,2,2,2,2,2,2,2,0,0,0,0,1],
+      [1,0,0,0,0,2,2,2,2,2,2,2,2,2,2,0,0,0,0,1],
+      [1,0,0,3,0,2,2,2,2,2,2,2,2,2,2,0,3,0,0,1],
+      [1,0,0,0,0,2,2,2,2,2,2,2,2,2,2,0,0,0,0,1],
+      [1,0,0,0,0,2,2,2,2,2,2,2,2,2,2,0,0,0,0,1],
+      [1,0,3,0,0,2,2,2,2,2,2,2,2,2,2,0,0,3,0,1],
+      [1,0,0,0,0,2,2,2,2,2,2,2,2,2,2,0,0,0,0,1],
+      [1,0,0,0,0,0,0,2,2,2,2,2,2,0,0,0,0,0,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+    ];
+    player.x = 388;
+    player.y = 510;
+    player.dir = 'up';
+    generateDecorations(3);
+
+    gameState.quicksand.step = 0;
+    gameState.quicksand.sinking = false;
+    gameState.quicksand.sinkTimer = 0;
+
+    // Fourmi éclaireuse
+    npcs.push({
+      id: 'ant',
+      name: 'Fourmi Éclaireuse',
+      x: 320, y: 450, w: 22, h: 22,
+      interact: () => {
+        startDialogue([
+          { speaker: "Fourmi Éclaireuse", portrait: "ant", text: "Bonjour voyageuse ! Une gentille famille de lapins habite dans une maisonnette juste de l'autre côté de ce champ sablonneux." },
+          { speaker: "Fourmi Éclaireuse", portrait: "ant", text: "Fais très attention ! Certains endroits sont des sables mouvants. Suis bien les indications de ta carte si tu ne veux pas te faire engloutir !" },
+          { speaker: "Narrateur", portrait: "narrator", text: "Consultez votre carte ([M] ou bouton en haut), puis avancez devant le sable pour commencer la traversée." }
+        ], () => {
+          beginQuicksandMinigame();
+        });
+      }
+    });
+
+    startDialogue([
+      { speaker: "Oryn", portrait: "oryn", text: "J'ai tellement faim... J'espère que je trouverai quelque chose à manger." },
+      { speaker: "Narrateur", portrait: "narrator", text: "Une petite fourmi vous fait signe un peu plus haut. Allez lui parler avec [E]." }
+    ]);
+  }
+
+  else if (sceneNum === 4) {
+    badge.textContent = "4. La Maison des Lapins";
+    currentMap = [
+      [1,1,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1,1,1],
+      [1,0,0,0,0,0,0,0,2,2,2,2,0,0,0,0,0,0,0,1],
+      [1,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,1],
+      [1,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,1],
+      [1,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,1],
+      [1,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,1],
+      [1,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,1],
+      [1,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,1],
+      [1,0,0,0,0,0,0,0,2,2,2,2,0,0,0,0,0,0,0,1],
+      [1,0,3,0,0,0,0,0,2,2,2,2,0,0,0,0,3,0,0,1],
+      [1,0,0,0,0,0,0,0,2,2,2,2,0,0,0,0,0,0,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+    ];
+    player.x = 388;
+    player.y = 480;
+    player.dir = 'up';
+    generateDecorations(4);
+
+    // Famille de 4 lapins (Papa, Maman, 2 petits)
+    const talkRabbits = () => {
+      startDialogue([
+        { speaker: "Maman Lapin", portrait: "rabbit", text: "Oh, une toute petite voyageuse ! Tu sembles épuisée et affamée. Tiens, partage donc nos baies sucrées et ce morceau de galette !" },
+        { speaker: "Oryn", portrait: "oryn", text: "*Oryn reprend des forces.* Merci infiniment ! Je suis perdue depuis l'orage, je cherche à rejoindre ma maison de l'autre côté du mur du jardin." },
+        { speaker: "Papa Lapin", portrait: "rabbit", text: "Pour passer le mur, tu devras emprunter le vieux conduit d'aération au nord. Mais écoute bien mon conseil :" },
+        { speaker: "Papa Lapin", portrait: "rabbit", text: "« Depuis la pluie, beaucoup d'araignées se sont réfugiées dans les conduits d'aération. Fais très attention si tu dois passer par là ! »" },
+        { speaker: "Narrateur", portrait: "narrator", text: "Oryn est rassasiée et prête. Le passage vers le conduit d'aération est ouvert au nord." }
+      ], () => {
+        gameState.progress.rabbitsFed = true;
+        exits.push({
+          x: 320, y: 0, w: 160, h: 45,
+          label: "Entrer dans le Conduit",
+          onEnter: () => loadScene(5)
+        });
+      });
+    };
+
+    npcs.push({ id: 'papa_rabbit', name: 'Papa Lapin', x: 340, y: 240, w: 28, h: 32, interact: talkRabbits });
+    npcs.push({ id: 'mama_rabbit', name: 'Maman Lapin', x: 430, y: 240, w: 28, h: 32, interact: talkRabbits });
+    npcs.push({ id: 'baby_rabbit1', name: 'Petit Lapin', x: 365, y: 290, w: 20, h: 22, interact: talkRabbits });
+    npcs.push({ id: 'baby_rabbit2', name: 'Petite Lapine', x: 410, y: 290, w: 20, h: 22, interact: talkRabbits });
+
+    startDialogue([
+      { speaker: "Narrateur", portrait: "narrator", text: "Une chaleureuse maisonnette se dresse dans la clairière. Approchez-vous de la famille de lapins et appuyez sur [E]." }
+    ]);
+  }
+
+  else if (sceneNum === 5) {
+    badge.textContent = "5. Le Conduit d'Aération";
+    // Conduit métallique sombre avec mousse pastel
+    currentMap = [
+      [4,4,4,4,4,4,4,4,5,5,5,5,4,4,4,4,4,4,4,4],
+      [4,4,4,4,4,4,5,5,5,5,5,5,5,5,4,4,4,4,4,4],
+      [4,4,4,4,4,4,5,5,5,5,5,5,5,5,4,4,4,4,4,4],
+      [4,4,4,4,4,4,5,5,5,5,5,5,5,5,4,4,4,4,4,4],
+      [4,4,4,4,4,4,5,5,5,5,5,5,5,5,4,4,4,4,4,4],
+      [4,4,4,4,4,4,5,5,5,5,5,5,5,5,4,4,4,4,4,4],
+      [4,4,4,4,4,4,5,5,5,5,5,5,5,5,4,4,4,4,4,4],
+      [4,4,4,4,4,4,5,5,5,5,5,5,5,5,4,4,4,4,4,4],
+      [4,4,4,4,4,4,5,5,5,5,5,5,5,5,4,4,4,4,4,4],
+      [4,4,4,4,4,4,5,5,5,5,5,5,5,5,4,4,4,4,4,4],
+      [4,4,4,4,4,4,5,5,5,5,5,5,5,5,4,4,4,4,4,4],
+      [4,4,4,4,4,4,5,5,5,5,5,5,5,5,4,4,4,4,4,4],
+      [4,4,4,4,4,4,5,5,5,5,5,5,5,5,4,4,4,4,4,4],
+      [4,4,4,4,4,4,5,5,5,5,5,5,5,5,4,4,4,4,4,4],
+      [4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4]
+    ];
+    player.x = 388;
+    player.y = 500;
+    player.dir = 'up';
+
+    npcs.push({
+      id: 'bitsi',
+      name: 'Bitsi',
+      x: 368, y: 170, w: 64, h: 52,
+      interact: () => {
+        if (!gameState.progress.bitsiDone) triggerBitsiEvent();
+      }
+    });
+
+    startDialogue([
+      { speaker: "Narrateur", portrait: "narrator", text: "L'air est frais et sombre dans ce conduit métallique... Avancez prudemment vers la lumière au bout du tunnel." }
+    ]);
+  }
+
+  else if (sceneNum === 6) {
+    badge.textContent = "6. Le Seuil de la Maison";
+    currentMap = [
+      [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+      [1,0,0,0,3,0,0,0,0,0,0,0,0,0,0,3,0,0,0,1],
+      [1,0,0,0,0,0,0,2,2,2,2,2,2,0,0,0,0,0,0,1],
+      [1,0,3,0,0,0,0,2,2,2,2,2,2,0,0,0,0,3,0,1],
+      [1,0,0,0,0,0,0,2,2,2,2,2,2,0,0,0,0,0,0,1],
+      [1,0,0,0,0,0,0,0,2,2,2,2,0,0,0,0,0,0,0,1],
+      [1,0,0,2,2,0,0,0,2,2,2,2,0,0,0,2,2,0,0,1],
+      [1,0,0,2,2,0,0,0,2,2,2,2,0,0,0,2,2,0,0,1],
+      [1,0,0,0,0,0,0,0,2,2,2,2,0,0,0,0,0,0,0,1],
+      [1,0,3,0,0,0,0,0,2,2,2,2,0,0,0,0,3,0,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,0,0,0,3,0,0,0,0,0,0,0,0,0,0,3,0,0,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+    ];
+    player.x = 388;
+    player.y = 460;
+    player.dir = 'up';
+    generateDecorations(6);
+
+    npcs.push({
+      id: 'home_door',
+      name: 'Maison d\'Oryn',
+      x: 360, y: 150, w: 80, h: 60,
+      interact: () => {
+        document.getElementById('victory-screen').style.display = 'flex';
+      }
+    });
+
+    startDialogue([
+      { speaker: "Oryn", portrait: "oryn", text: "Ma maison ! Ma petite porte sous les fougères ! Elle n'a pas été abîmée par la pluie !" },
+      { speaker: "Narrateur", portrait: "narrator", text: "Approchez-vous de votre porte et appuyez sur [E] pour rentrer chez vous." }
+    ]);
+  }
+}
+
+// --- MINI-JEU 2 : SABLES MOUVANTS ---
+function beginQuicksandMinigame() {
+  gameState.quicksand.active = true;
+  gameState.quicksand.step = 0;
+  gameState.quicksand.sinking = false;
+  player.x = 388;
+  player.y = 415;
+  player.dir = 'up';
+  document.getElementById('quicksand-controls').style.display = 'flex';
+}
+
+function chooseQuicksand(side) {
+  if (!gameState.quicksand.active || gameState.quicksand.sinking || gameState.dialogueActive) return;
+
+  const qs = gameState.quicksand;
+  const targetX = side === 'left' ? 310 : 466;
+  const targetY = 360 - qs.step * 62;
+
+  player.x = targetX;
+  player.y = targetY;
+  player.dir = 'up';
+
+  if (side === qs.path[qs.step]) {
+    qs.step++;
+    if (qs.step >= qs.path.length) {
+      // Réussite !
+      qs.active = false;
+      document.getElementById('quicksand-controls').style.display = 'none';
+      gameState.progress.quicksandDone = true;
+      updateHUD();
+      player.x = 388;
+      player.y = 55;
+      startDialogue([
+        { speaker: "Oryn", portrait: "oryn", text: "Ouf ! Grâce à la carte de la grenouille, j'ai évité tous les pièges de sable !" }
+      ], () => {
+        loadScene(4);
+      });
+    }
+  } else {
+    // Mauvaise case -> Enfoncement
+    qs.sinking = true;
+    qs.sinkTimer = 60;
+    document.getElementById('quicksand-controls').style.display = 'none';
+  }
+}
+
+// --- MINI-JEU 3 : ÉNIGMES DE BITSI ---
+const bitsiQuestions = [
+  {
+    q: "Énigme 1/3 : « Quel est le tout premier être vivant que tu as aidé dans ce jardin ? »",
+    options: [
+      { text: "Une fourmi éclaireuse", correct: false },
+      { text: "Une mère grenouille qui avait perdu son têtard", correct: true },
+      { text: "Un papa lapin affamé", correct: false }
+    ]
+  },
+  {
+    q: "Énigme 2/3 : « Quelle précieuse récompense as-tu reçue après avoir accompli ton premier défi ? »",
+    options: [
+      { text: "Une carte indiquant le chemin sûr dans les sables mouvants", correct: true },
+      { text: "Une lanterne en verre", correct: false },
+      { text: "Une plume d'oiseau", correct: false }
+    ]
+  },
+  {
+    q: "Énigme 3/3 : « Qui t'a prévenue que des araignées s'étaient réfugiées dans ces conduits d'aération ? »",
+    options: [
+      { text: "Le petit têtard", correct: false },
+      { text: "La fourmi éclaireuse", correct: false },
+      { text: "Le papa lapin dans sa maisonnette", correct: true }
+    ]
+  }
+];
+
+function triggerBitsiEvent() {
+  player.x = 388;
+  player.y = 265;
+  player.dir = 'up';
+
+  startDialogue([
+    { speaker: "Narrateur", portrait: "narrator", text: "Soudain, des fils soyeux s'enroulent autour des bottes d'Oryn ! Elle est immobilisée dans une immense toile !" },
+    { speaker: "Bitsi", portrait: "bitsi", text: "Hihihi... Une minuscule humaine prise dans ma toile ! Comme c'est fascinant..." },
+    { speaker: "Bitsi", portrait: "bitsi", text: "Je ne te laisserai pas passer aussi facilement. Prouve-moi que tu es attentive à ton voyage en répondant correctement à mes trois énigmes !" }
+  ], () => {
+    gameState.quizMode = true;
+    gameState.quizStep = 0;
+    showQuizQuestion();
+  });
+}
+
+function showQuizQuestion() {
+  const box = document.getElementById('dialogue-box');
+  const speaker = document.getElementById('dialogue-speaker');
+  const text = document.getElementById('dialogue-text');
+  const choicesDiv = document.getElementById('quiz-choices');
+  const prompt = document.getElementById('dialogue-prompt');
+
+  gameState.dialogueActive = true;
+  box.style.display = 'flex';
+  speaker.textContent = "Bitsi l'Araignée";
+  drawPortrait('bitsi');
+  prompt.style.display = 'none';
+
+  const currentQ = bitsiQuestions[gameState.quizStep];
+  text.textContent = currentQ.q;
+  choicesDiv.innerHTML = '';
+  choicesDiv.style.display = 'flex';
+
+  currentQ.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = "▸ " + opt.text;
+    btn.onclick = () => handleQuizAnswer(opt.correct);
+    choicesDiv.appendChild(btn);
+  });
+}
+
+function handleQuizAnswer(isCorrect) {
+  const choicesDiv = document.getElementById('quiz-choices');
+  choicesDiv.style.display = 'none';
+
+  if (!isCorrect) {
+    gameState.quizMode = false;
+    gameState.dialogueActive = false;
+    document.getElementById('dialogue-box').style.display = 'none';
+    triggerGameOver("Mauvaise réponse ! Bitsi a resserré sa toile autour d'Oryn...");
+    return;
+  }
+
+  gameState.quizStep++;
+  if (gameState.quizStep < bitsiQuestions.length) {
+    showQuizQuestion();
+  } else {
+    // Victoire sur Bitsi
+    gameState.quizMode = false;
+    gameState.progress.bitsiDone = true;
+    updateHUD();
+    document.getElementById('dialogue-prompt').style.display = 'block';
+
+    startDialogue([
+      { speaker: "Bitsi", portrait: "bitsi", text: "Tu as répondu correctement à mes trois énigmes... Tu peux partir, petite humaine." },
+      { speaker: "Narrateur", portrait: "narrator", text: "Bitsi coupe les fils de soie d'un coup de patte. La sortie lumineuse du conduit est juste devant vous !" }
+    ], () => {
+      exits.push({
+        x: 320, y: 0, w: 160, h: 45,
+        label: "Sortir du Conduit",
+        onEnter: () => loadScene(6)
+      });
+    });
+  }
+}
+
+// --- SYSTÈME DE DIALOGUE ---
+let onDialogueComplete = null;
+
+function startDialogue(lines, callback = null) {
+  gameState.dialogueQueue = [...lines];
+  onDialogueComplete = callback;
+  gameState.dialogueActive = true;
+  advanceDialogue();
+}
+
+function advanceDialogue() {
+  const box = document.getElementById('dialogue-box');
+  if (gameState.dialogueQueue.length === 0) {
+    box.style.display = 'none';
+    gameState.dialogueActive = false;
+    if (onDialogueComplete) {
+      const cb = onDialogueComplete;
+      onDialogueComplete = null;
+      cb();
+    }
+    return;
+  }
+
+  const line = gameState.dialogueQueue.shift();
+  box.style.display = 'flex';
+  document.getElementById('quiz-choices').style.display = 'none';
+  document.getElementById('dialogue-prompt').style.display = 'block';
+  document.getElementById('dialogue-speaker').textContent = line.speaker;
+  document.getElementById('dialogue-text').textContent = line.text;
+  drawPortrait(line.portrait);
+}
+
+// --- PORTRAITS PIXEL ART ---
+function drawPortrait(type) {
+  const pCanvas = document.getElementById('dialogue-portrait');
+  const pCtx = pCanvas.getContext('2d');
+  pCtx.clearRect(0, 0, 24, 24);
+
+  // Fond doux
+  pCtx.fillStyle = type === 'bitsi' ? '#363d3c' : '#8fb096';
+  pCtx.fillRect(0, 0, 24, 24);
+
+  if (type === 'oryn') {
+    pCtx.fillStyle = PAL.orynHair;
+    pCtx.fillRect(5, 4, 14, 14);
+    pCtx.fillStyle = PAL.orynSkin;
+    pCtx.fillRect(7, 8, 10, 9);
+    pCtx.fillStyle = PAL.outline;
+    pCtx.fillRect(9, 11, 2, 2);
+    pCtx.fillRect(13, 11, 2, 2);
+    pCtx.fillStyle = PAL.orynDress;
+    pCtx.fillRect(6, 17, 12, 7);
+  } else if (type === 'frog') {
+    pCtx.fillStyle = PAL.frog;
+    pCtx.fillRect(4, 8, 16, 12);
+    pCtx.fillRect(5, 5, 5, 4);
+    pCtx.fillRect(14, 5, 5, 4);
+    pCtx.fillStyle = '#fff';
+    pCtx.fillRect(6, 6, 3, 2);
+    pCtx.fillRect(15, 6, 3, 2);
+    pCtx.fillStyle = PAL.outline;
+    pCtx.fillRect(7, 6, 1, 2);
+    pCtx.fillRect(16, 6, 1, 2);
+    pCtx.fillStyle = PAL.frogBelly;
+    pCtx.fillRect(7, 14, 10, 6);
+  } else if (type === 'tadpole') {
+    pCtx.fillStyle = '#4a6b48';
+    pCtx.fillRect(7, 8, 10, 8);
+    pCtx.fillRect(15, 11, 5, 3);
+    pCtx.fillStyle = '#fff';
+    pCtx.fillRect(9, 10, 2, 2);
+  } else if (type === 'ant') {
+    pCtx.fillStyle = PAL.ant;
+    pCtx.fillRect(7, 8, 10, 9);
+    pCtx.fillRect(8, 4, 2, 4);
+    pCtx.fillRect(14, 4, 2, 4);
+    pCtx.fillStyle = '#fff';
+    pCtx.fillRect(9, 11, 2, 2);
+    pCtx.fillRect(13, 11, 2, 2);
+  } else if (type === 'rabbit') {
+    pCtx.fillStyle = PAL.rabbit;
+    pCtx.fillRect(7, 3, 3, 7);
+    pCtx.fillRect(14, 3, 3, 7);
+    pCtx.fillRect(6, 10, 12, 10);
+    pCtx.fillStyle = '#e8a5a5';
+    pCtx.fillRect(8, 4, 1, 5);
+    pCtx.fillRect(15, 4, 1, 5);
+    pCtx.fillStyle = PAL.outline;
+    pCtx.fillRect(8, 13, 2, 2);
+    pCtx.fillRect(14, 13, 2, 2);
+  } else if (type === 'bitsi') {
+    pCtx.fillStyle = PAL.spider;
+    pCtx.fillRect(4, 7, 16, 12);
+    pCtx.fillStyle = PAL.spiderEye;
+    pCtx.fillRect(7, 11, 2, 2);
+    pCtx.fillRect(10, 10, 2, 2);
+    pCtx.fillRect(13, 10, 2, 2);
+    pCtx.fillRect(16, 11, 2, 2);
+  } else {
+    // Narrateur (feuille dorée)
+    pCtx.fillStyle = '#f2d488';
+    pCtx.fillRect(8, 6, 8, 10);
+    pCtx.fillRect(10, 4, 4, 14);
+    pCtx.fillStyle = PAL.wood;
+    pCtx.fillRect(11, 16, 2, 4);
+  }
+}
+
+// --- INTERACTIONS & DÉPLACEMENTS ---
+function handleInteraction() {
+  const px = player.x + player.w / 2;
+  const py = player.y + player.h / 2;
+
+  for (const npc of npcs) {
+    const nx = npc.x + npc.w / 2;
+    const ny = npc.y + npc.h / 2;
+    const dist = Math.hypot(px - nx, py - ny);
+    if (dist < 56) {
+      player.interactAnim = 18;
+      npc.interact();
+      return;
+    }
+  }
+}
+
+function canMoveTo(nx, ny) {
+  const margin = 4;
+  const points = [
+    [nx + margin, ny + margin],
+    [nx + player.w - margin, ny + margin],
+    [nx + margin, ny + player.h - margin],
+    [nx + player.w - margin, ny + player.h - margin]
+  ];
+
+  for (const [x, y] of points) {
+    const col = Math.floor(x / TILE);
+    const row = Math.floor(y / TILE);
+    if (row < 0 || row >= 15 || col < 0 || col >= 20) return false;
+    const tile = currentMap[row][col];
+    if (tile === 1 || tile === 3 || tile === 4) return false;
+  }
+  return true;
+}
+
+function update() {
+  if (!gameState.started) return;
+
+  if (player.interactAnim > 0) player.interactAnim--;
+
+  // Animation d'enfoncement dans les sables mouvants
+  if (gameState.quicksand.sinking) {
+    gameState.quicksand.sinkTimer--;
+    if (gameState.quicksand.sinkTimer <= 0) {
+      gameState.quicksand.sinking = false;
+      gameState.quicksand.active = false;
+      triggerGameOver("Oryn a posé le pied sur du sable mouvant et s'est fait engloutir ! Consulte bien la carte.");
+    }
+    return;
+  }
+
+  if (gameState.dialogueActive || gameState.quicksand.active) return;
+
+  let dx = 0;
+  let dy = 0;
+
+  if (keys['z'] || keys['w'] || keys['arrowup']) { dy -= 1; player.dir = 'up'; }
+  if (keys['s'] || keys['arrowdown']) { dy += 1; player.dir = 'down'; }
+  if (keys['q'] || keys['a'] || keys['arrowleft']) { dx -= 1; player.dir = 'left'; }
+  if (keys['d'] || keys['arrowright']) { dx += 1; player.dir = 'right'; }
+
+  if (dx !== 0 || dy !== 0) {
+    const len = Math.hypot(dx, dy);
+    dx = (dx / len) * player.speed;
+    dy = (dy / len) * player.speed;
+
+    if (canMoveTo(player.x + dx, player.y)) player.x += dx;
+    if (canMoveTo(player.x, player.y + dy)) player.y += dy;
+
+    player.animTimer++;
+    if (player.animTimer > 8) {
+      player.frame = (player.frame + 1) % 2;
+      player.animTimer = 0;
+    }
+  } else {
+    player.frame = 0;
+  }
+
+  // Déclenchement automatique dans la scène 3 (approche du sable)
+  if (gameState.scene === 3 && !gameState.progress.quicksandDone && !gameState.quicksand.active) {
+    if (player.y < 410) {
+      beginQuicksandMinigame();
+      return;
+    }
+  }
+
+  // Déclenchement automatique toile de Bitsi dans la scène 5
+  if (gameState.scene === 5 && !gameState.progress.bitsiDone) {
+    if (player.y < 290) {
+      triggerBitsiEvent();
+      return;
+    }
+  }
+
+  // Vérification proximité PNJ pour indice [E]
+  const px = player.x + player.w / 2;
+  const py = player.y + player.h / 2;
+  let nearNpc = null;
+  for (const npc of npcs) {
+    const dist = Math.hypot(px - (npc.x + npc.w / 2), py - (npc.y + npc.h / 2));
+    if (dist < 56) {
+      nearNpc = npc;
+      break;
+    }
+  }
+
+  const hintEl = document.getElementById('interact-hint');
+  if (nearNpc) {
+    hintEl.style.display = 'block';
+    hintEl.textContent = `Appuyez sur [E] — ${nearNpc.name}`;
+  } else {
+    hintEl.style.display = 'none';
+  }
+
+  // Vérification sorties de scène
+  for (const ex of exits) {
+    if (
+      player.x + player.w > ex.x &&
+      player.x < ex.x + ex.w &&
+      player.y + player.h > ex.y &&
+      player.y < ex.y + ex.h
+    ) {
+      ex.onEnter();
+      return;
+    }
+  }
+}
+
+// --- RENDU PIXEL ART ---
+function drawTile(r, c, type) {
+  const x = c * TILE;
+  const y = r * TILE;
+
+  if (type === 0 || type === 3) {
+    // Herbe pastel
+    ctx.fillStyle = PAL.grassBase;
+    ctx.fillRect(x, y, TILE, TILE);
+    if ((r + c) % 3 === 0) {
+      ctx.fillStyle = PAL.grassLight;
+      ctx.fillRect(x + 8, y + 10, 12, 8);
+    }
+  } else if (type === 2) {
+    // Terre sableuse claire avec bordure douce
+    ctx.fillStyle = PAL.dirt;
+    ctx.fillRect(x, y, TILE, TILE);
+    ctx.fillStyle = PAL.dirtBorder;
+    if (r > 0 && currentMap[r - 1][c] === 0) ctx.fillRect(x, y, TILE, 3);
+    if (r < 14 && currentMap[r + 1][c] === 0) ctx.fillRect(x, y + TILE - 3, TILE, 3);
+    if (c > 0 && currentMap[r][c - 1] === 0) ctx.fillRect(x, y, 3, TILE);
+    if (c < 19 && currentMap[r][c + 1] === 0) ctx.fillRect(x + TILE - 3, y, 3, TILE);
+  } else if (type === 1) {
+    // Haie feuillue épaisse (signature de l'image de référence)
+    ctx.fillStyle = PAL.hedgeDark;
+    ctx.fillRect(x, y, TILE, TILE);
+    ctx.fillStyle = PAL.hedgeMid;
+    ctx.fillRect(x + 2, y + 2, TILE - 4, TILE - 6);
+    // Motifs de petites feuilles en croix
+    ctx.fillStyle = PAL.hedgeLight;
+    ctx.fillRect(x + 8, y + 6, 6, 6);
+    ctx.fillRect(x + 24, y + 18, 6, 6);
+    ctx.fillRect(x + 12, y + 26, 6, 6);
+    // Ombre portée sous la haie
+    if (r < 14 && currentMap[r + 1][c] !== 1) {
+      ctx.fillStyle = PAL.outline;
+      ctx.fillRect(x, y + TILE - 4, TILE, 4);
+    }
+  } else if (type === 4) {
+    // Paroi métallique du conduit
+    ctx.fillStyle = PAL.ventDark;
+    ctx.fillRect(x, y, TILE, TILE);
+    ctx.fillStyle = PAL.ventMetal;
+    ctx.fillRect(x + 4, y + 4, TILE - 8, TILE - 8);
+  } else if (type === 5) {
+    // Sol grillagé du conduit
+    ctx.fillStyle = '#4e5957';
+    ctx.fillRect(x, y, TILE, TILE);
+    ctx.fillStyle = '#3d4745';
+    ctx.fillRect(x + 4, y + 8, TILE - 8, 4);
+    ctx.fillRect(x + 4, y + 24, TILE - 8, 4);
+  }
+
+  // Arbre / Souche / Buisson sur tuile 3
+  if (type === 3) {
+    // Tronc
+    ctx.fillStyle = PAL.wood;
+    ctx.fillRect(x + 14, y + 22, 12, 14);
+    ctx.fillStyle = PAL.woodDark;
+    ctx.fillRect(x + 14, y + 32, 12, 4);
+    // Feuillage rond pixelisé
+    ctx.fillStyle = PAL.outline;
+    ctx.fillRect(x + 5, y + 3, 30, 22);
+    ctx.fillStyle = PAL.hedgeMid;
+    ctx.fillRect(x + 7, y + 5, 26, 18);
+    ctx.fillStyle = PAL.hedgeLight;
+    ctx.fillRect(x + 9, y + 7, 18, 10);
+    // Petits fruits orangés comme sur la référence
+    ctx.fillStyle = PAL.berry;
+    ctx.fillRect(x + 11, y + 10, 4, 4);
+    ctx.fillRect(x + 22, y + 14, 4, 4);
+  }
+}
+
+function drawDecorations() {
+  for (const d of decorations) {
+    if (d.type === 'tuft') {
+      ctx.fillStyle = PAL.hedgeDark;
+      ctx.fillRect(d.x, d.y + 4, 4, 4);
+      ctx.fillRect(d.x + 8, d.y + 4, 4, 4);
+      ctx.fillRect(d.x + 4, d.y + 6, 4, 4);
+    } else if (d.type === 'flower') {
+      ctx.fillStyle = '#f2e088';
+      ctx.fillRect(d.x, d.y, 4, 4);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(d.x - 2, d.y + 1, 2, 2);
+      ctx.fillRect(d.x + 4, d.y + 1, 2, 2);
+    } else if (d.type === 'mushroom') {
+      ctx.fillStyle = PAL.mushroomStem;
+      ctx.fillRect(d.x + 4, d.y + 6, 4, 6);
+      ctx.fillStyle = PAL.mushroomCap;
+      ctx.fillRect(d.x + 1, d.y + 2, 10, 5);
+    }
+  }
+}
+
+function drawSceneExtras() {
+  // Scène 3 : Cases des sables mouvants
+  if (gameState.scene === 3) {
+    for (let step = 0; step < 5; step++) {
+      const rowY = 355 - step * 62;
+      // Dessiner les deux zones (gauche et droite)
+      [295, 450].forEach((colX, idx) => {
+        const isCurrent = gameState.quicksand.active && gameState.quicksand.step === step;
+        ctx.fillStyle = PAL.dirtBorder;
+        ctx.fillRect(colX, rowY, 54, 42);
+        ctx.fillStyle = isCurrent ? '#f0dec0' : '#dcc7a1';
+        ctx.fillRect(colX + 3, rowY + 3, 48, 36);
+
+        // Ondulations du sable
+        ctx.fillStyle = '#bfa67c';
+        ctx.fillRect(colX + 10, rowY + 14, 14, 2);
+        ctx.fillRect(colX + 26, rowY + 26, 16, 2);
+      });
+    }
+  }
+
+  // Scène 4 : Maisonnette des lapins
+  if (gameState.scene === 4) {
+    ctx.fillStyle = PAL.outline;
+    ctx.fillRect(320, 120, 160, 100);
+    ctx.fillStyle = PAL.wood;
+    ctx.fillRect(324, 150, 152, 66);
+    // Toit de mousse
+    ctx.fillStyle = PAL.hedgeDark;
+    ctx.fillRect(314, 114, 172, 42);
+    ctx.fillStyle = PAL.hedgeMid;
+    ctx.fillRect(318, 118, 164, 34);
+    // Porte ronde
+    ctx.fillStyle = '#473022';
+    ctx.fillRect(386, 172, 28, 44);
+    // Fenêtres éclairées
+    ctx.fillStyle = '#fae39c';
+    ctx.fillRect(344, 170, 22, 22);
+    ctx.fillRect(434, 170, 22, 22);
+  }
+
+  // Scène 5 : Toile géante de Bitsi
+  if (gameState.scene === 5) {
+    ctx.strokeStyle = 'rgba(232, 237, 234, 0.45)';
+    ctx.lineWidth = 2;
+    const cx = 400, cy = 200;
+    for (let r = 30; r <= 150; r += 30) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a) * 160, cy + Math.sin(a) * 160);
+      ctx.stroke();
+    }
+  }
+
+  // Scène 6 : Maison finale d'Oryn avec lumière chaleureuse
+  if (gameState.scene === 6) {
+    // Halo lumineux doux
+    ctx.fillStyle = 'rgba(255, 240, 175, 0.25)';
+    ctx.beginPath();
+    ctx.arc(400, 170, 110, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Maison miniature encastrée dans la verdure
+    ctx.fillStyle = PAL.outline;
+    ctx.fillRect(340, 110, 120, 96);
+    ctx.fillStyle = '#e8d7b9';
+    ctx.fillRect(344, 140, 112, 62);
+    ctx.fillStyle = '#b55d47';
+    ctx.fillRect(334, 104, 132, 40);
+    // Petite porte en bois
+    ctx.fillStyle = PAL.wood;
+    ctx.fillRect(386, 158, 28, 44);
+    ctx.fillStyle = '#f2d488';
+    ctx.fillRect(408, 180, 3, 3);
+    // Fenêtre chaude
+    ctx.fillStyle = '#ffdf85';
+    ctx.fillRect(356, 158, 18, 18);
+  }
+
+  // Flèches indicatrices de sortie
+  for (const ex of exits) {
+    ctx.fillStyle = 'rgba(255, 248, 210, 0.85)';
+    const mx = ex.x + ex.w / 2;
+    const my = ex.y + 18 + Math.sin(Date.now() / 200) * 4;
+    ctx.beginPath();
+    ctx.moveTo(mx, my - 8);
+    ctx.lineTo(mx - 8, my + 4);
+    ctx.lineTo(mx + 8, my + 4);
+    ctx.fill();
+  }
+}
+
+function drawNPCs() {
+  for (const npc of npcs) {
+    if (npc.id === 'home_door') continue;
+
+    // Ombre au sol
+    ctx.fillStyle = 'rgba(54, 69, 59, 0.35)';
+    ctx.fillRect(npc.x + 2, npc.y + npc.h - 4, npc.w - 4, 6);
+
+    if (npc.id === 'frog') {
+      ctx.fillStyle = PAL.outline;
+      ctx.fillRect(npc.x + 2, npc.y + 4, 24, 20);
+      ctx.fillStyle = PAL.frog;
+      ctx.fillRect(npc.x + 4, npc.y + 6, 20, 16);
+      ctx.fillRect(npc.x + 5, npc.y + 2, 6, 5);
+      ctx.fillRect(npc.x + 17, npc.y + 2, 6, 5);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(npc.x + 7, npc.y + 3, 3, 3);
+      ctx.fillRect(npc.x + 18, npc.y + 3, 3, 3);
+    } else if (npc.id === 'tadpole') {
+      const bob = Math.sin(Date.now() / 180) * 2;
+      ctx.fillStyle = '#4a6b48';
+      ctx.fillRect(npc.x + 4, npc.y + 6 + bob, 10, 8);
+      ctx.fillRect(npc.x + 14, npc.y + 9 + bob, 6, 3);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(npc.x + 6, npc.y + 8 + bob, 2, 2);
+    } else if (npc.id === 'ant') {
+      ctx.fillStyle = PAL.ant;
+      ctx.fillRect(npc.x + 6, npc.y + 8, 10, 10);
+      ctx.fillRect(npc.x + 7, npc.y + 4, 2, 4);
+      ctx.fillRect(npc.x + 13, npc.y + 4, 2, 4);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(npc.x + 8, npc.y + 10, 2, 2);
+      ctx.fillRect(npc.x + 12, npc.y + 10, 2, 2);
+    } else if (npc.id.includes('rabbit')) {
+      const isBaby = npc.id.includes('baby');
+      const w = isBaby ? 16 : 22;
+      const h = isBaby ? 16 : 22;
+      const ox = npc.x + 3;
+      const oy = npc.y + 8;
+      ctx.fillStyle = PAL.outline;
+      ctx.fillRect(ox - 1, oy - 1, w + 2, h + 2);
+      ctx.fillStyle = PAL.rabbit;
+      ctx.fillRect(ox + 2, oy - 8, 4, 8);
+      ctx.fillRect(ox + w - 6, oy - 8, 4, 8);
+      ctx.fillRect(ox, oy, w, h);
+      ctx.fillStyle = PAL.outline;
+      ctx.fillRect(ox + 4, oy + 6, 2, 2);
+      ctx.fillRect(ox + w - 6, oy + 6, 2, 2);
+    } else if (npc.id === 'bitsi') {
+      // Araignée géante
+      ctx.fillStyle = PAL.spider;
+      // Pattes
+      for (let i = 0; i < 4; i++) {
+        ctx.fillRect(npc.x - 6, npc.y + 10 + i * 9, 14, 4);
+        ctx.fillRect(npc.x + npc.w - 8, npc.y + 10 + i * 9, 14, 4);
+      }
+      // Corps
+      ctx.fillRect(npc.x + 8, npc.y + 6, npc.w - 16, npc.h - 10);
+      // Yeux rouges expressifs
+      ctx.fillStyle = PAL.spiderEye;
+      ctx.fillRect(npc.x + 20, npc.y + 24, 3, 3);
+      ctx.fillRect(npc.x + 26, npc.y + 22, 3, 3);
+      ctx.fillRect(npc.x + 34, npc.y + 22, 3, 3);
+      ctx.fillRect(npc.x + 40, npc.y + 24, 3, 3);
+    }
+  }
+}
+
+function drawPlayer() {
+  let x = Math.round(player.x);
+  let y = Math.round(player.y);
+
+  // Effet d'enfoncement si sable mouvant
+  let clipHeight = player.h;
+  if (gameState.quicksand.sinking) {
+    const progress = 1 - gameState.quicksand.sinkTimer / 60;
+    y += Math.floor(progress * 14);
+    clipHeight = Math.max(4, player.h - Math.floor(progress * 14));
+  }
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x - 4, y - 6, player.w + 8, clipHeight + 6);
+  ctx.clip();
+
+  // Ombre au sol
+  if (!gameState.quicksand.sinking) {
+    ctx.fillStyle = 'rgba(54, 69, 59, 0.4)';
+    ctx.fillRect(x + 4, y + 20, 16, 5);
+  }
+
+  const bounce = player.frame === 1 ? -1 : 0;
+  const interactLift = player.interactAnim > 0 ? -3 : 0;
+  const py = y + bounce + interactLift;
+
+  // Contour sombre
+  ctx.fillStyle = PAL.outline;
+  ctx.fillRect(x + 5, py + 1, 14, 21);
+
+  // Cheveux
+  ctx.fillStyle = PAL.orynHair;
+  ctx.fillRect(x + 6, py + 2, 12, 10);
+
+  // Visage (si pas de dos)
+  if (player.dir !== 'up') {
+    ctx.fillStyle = PAL.orynSkin;
+    ctx.fillRect(x + 8, py + 6, 8, 6);
+    ctx.fillStyle = PAL.outline;
+    ctx.fillRect(x + 9, py + 8, 2, 2);
+    ctx.fillRect(x + 13, py + 8, 2, 2);
+  }
+
+  // Petite tunique
+  ctx.fillStyle = PAL.orynDress;
+  ctx.fillRect(x + 6, py + 12, 12, 7);
+
+  // Pieds animés
+  ctx.fillStyle = PAL.woodDark;
+  if (player.frame === 0) {
+    ctx.fillRect(x + 7, py + 19, 4, 3);
+    ctx.fillRect(x + 13, py + 19, 4, 3);
+  } else {
+    ctx.fillRect(x + 7, py + 18, 4, 3);
+    ctx.fillRect(x + 13, py + 20, 4, 3);
+  }
+
+  ctx.restore();
+}
+
+function render() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (currentMap.length > 0) {
+    for (let r = 0; r < 15; r++) {
+      for (let c = 0; c < 20; c++) {
+        drawTile(r, c, currentMap[r][c]);
+      }
+    }
+    drawDecorations();
+    drawSceneExtras();
+    drawNPCs();
+    drawPlayer();
+  }
+}
+
+function gameLoop() {
+  update();
+  render();
+  requestAnimationFrame(gameLoop);
+}
+
+// --- CONTRÔLES D'INTERFACE ---
+function updateHUD() {
+  document.getElementById('dot-1').classList.toggle('done', gameState.progress.mazeDone);
+  document.getElementById('dot-2').classList.toggle('done', gameState.progress.quicksandDone);
+  document.getElementById('dot-3').classList.toggle('done', gameState.progress.bitsiDone);
+  document.getElementById('map-btn').style.display = gameState.progress.hasMap ? 'inline-block' : 'none';
+}
+
+function startGame() {
+  document.getElementById('title-screen').style.display = 'none';
+  document.getElementById('hud').style.display = 'flex';
+  gameState.started = true;
+  updateHUD();
+  loadScene(1);
+}
+
+function toggleControls(show) {
+  document.getElementById('controls-screen').style.display = show ? 'flex' : 'none';
+}
+
+function toggleMap(show) {
+  document.getElementById('map-screen').style.display = show ? 'flex' : 'none';
+}
+
+function triggerGameOver(reason) {
+  document.getElementById('gameover-reason').textContent = reason;
+  document.getElementById('gameover-screen').style.display = 'flex';
+}
+
+function retryCurrentScene() {
+  document.getElementById('gameover-screen').style.display = 'none';
+  loadScene(gameState.scene);
+}
+
+function resetFullGame() {
+  document.getElementById('victory-screen').style.display = 'none';
+  document.getElementById('gameover-screen').style.display = 'none';
+  gameState.progress = {
+    mazeDone: false,
+    hasTadpole: false,
+    hasMap: false,
+    quicksandDone: false,
+    rabbitsFed: false,
+    bitsiDone: false
+  };
+  updateHUD();
+  loadScene(1);
+}
+
+function quitToTitle() {
+  document.getElementById('victory-screen').style.display = 'none';
+  document.getElementById('hud').style.display = 'none';
+  document.getElementById('dialogue-box').style.display = 'none';
+  gameState.started = false;
+  document.getElementById('title-screen').style.display = 'flex';
+}
+
+// Lancer la boucle de rendu (affiche un aperçu du jardin derrière le menu titre)
+loadScene(1);
+gameState.dialogueActive = false;
+document.getElementById('dialogue-box').style.display = 'none';
+gameLoop();
+</script>
+</body>
+</html>
