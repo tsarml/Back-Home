@@ -1,42 +1,43 @@
-[gd_scene format=3 uid="uid://b02lcrdhq5o51"]
+[gd_scene load_steps=7 format=3]
 
-[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="Texture2D" path="res://assets/lieu_conduit_fond.png" id="6"]
 
-[node name="Conduit" type="Node2D" unique_id=1195968453]
+[node name="Conduit" type="Node2D"]
 script = ExtResource("1")
 nom_lieu = "conduit"
 titre = "Le conduit d'aération"
 couleur_fond = Color(0.961, 0.902, 0.784, 1)
+background_texture = ExtResource("6")
 dialogue_arrivee = "conduit_arrivee"
 minijeu_scene = "res://scenes/minijeux/minijeu_enigmes.tscn"
 minijeu_nom = "enigmes"
 lancement_auto = false
 
-[node name="Depart" type="Marker2D" parent="." unique_id=2031250192]
+[node name="Depart" type="Marker2D" parent="."]
 position = Vector2(640, 540)
 
-[node name="Retour" parent="." unique_id=1371592511 instance=ExtResource("4")]
+[node name="Retour" parent="." instance=ExtResource("4")]
 position = Vector2(640, 664)
 destination = "res://scenes/carte.tscn"
 point_arrivee = "DepuisConduit"
 libelle = "Retour à la carte"
 taille = Vector2(260, 90)
 
-[node name="Pnj0" parent="." unique_id=246390658 instance=ExtResource("3")]
-position = Vector2(380, 300)
+[node name="Pnj0" parent="." instance=ExtResource("3")]
+position = Vector2(640, 180)
 nom_affiche = "Bitsi"
 dialogue_id = "bitsi"
 dialogue_apres = "bitsi_apres"
 drapeau_apres = "minijeu_enigmes_reussi"
 
-[node name="Borne" parent="." unique_id=966211540 instance=ExtResource("5")]
-position = Vector2(920, 300)
+[node name="Borne" parent="." instance=ExtResource("5")]
+position = Vector2(640, 350)
 libelle = "Défi"
 
-[node name="Joueur" parent="." unique_id=2091088171 instance=ExtResource("2")]
+[node name="Joueur" parent="." instance=ExtResource("2")]
 position = Vector2(640, 540)
-scale = Vector2(0.05, 0.05)
