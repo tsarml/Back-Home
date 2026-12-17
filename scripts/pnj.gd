@@ -22,9 +22,21 @@ func interagir() -> void:
 
 
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, 22, couleur)
-	draw_arc(Vector2.ZERO, 22, 0, TAU, 32, Color("222E76"), 3.0)
-	draw_circle(Vector2(-7, -5), 3, Color("222E76"))
-	draw_circle(Vector2(7, -5), 3, Color("222E76"))
-	_dessiner_texte(nom_affiche, Vector2(0, -34))
+	# Bitsi et les lapins sont déjà intégrés au décor de leurs maquettes.
+	if nom_affiche == "Bitsi" or nom_affiche == "Rabbits":
+		return
+	var sprite_name := "fourmi"
+	match nom_affiche:
+		"Mama Frog", "Mama Frog ":
+			sprite_name = "mama_rakoto"
+		"Vitsika":
+			sprite_name = "fourmi"
+		"Bitsi":
+			sprite_name = "bitsy"
+		"Rabbits":
+			sprite_name = "lapins"
+		_:
+			sprite_name = "fourmi"
+	Images.poser(self, sprite_name, Vector2(0, -4), 56)
+	_dessiner_texte(nom_affiche, Vector2(0, -40))
 	_dessiner_invite()
