@@ -42,7 +42,7 @@ func recommencer() -> void:
 	_pose = "oryn_devant"
 	oryn.position = depart
 	oryn.velocity = Vector2.ZERO
-	_label_consigne.text = "Trouve Rakoto le têtard !"
+
 	_maj_affichage()
 
 

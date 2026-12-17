@@ -1,0 +1,5 @@
+Typography note
+The Maquettes archive did not include a Pixelify Sans or Press Start 2P font file.
+A Noto Mono fallback is bundled temporarily so the project remains fully offline.
+Replace assets/fonts/PixelMonoFallback.ttf with Pixelify Sans or Press Start 2P
+if you have the licensed font file. No gameplay logic depends on this font.
