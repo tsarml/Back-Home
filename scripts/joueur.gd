@@ -2,10 +2,12 @@ class_name Joueur
 extends CharacterBody2D
 ## Personnage contrôlé par le joueur (vue de dessus).
 ## Déplacement : flèches ou ZQSD. Interaction : E, Espace ou Entrée.
-## Remplacez le dessin (_draw) par un AnimatedSprite2D pour habiller le personnage.
+## Le rendu utilise deux images pixel art, sans modifier le déplacement.
 
 @export var vitesse := 240.0
 @export var couleur := Color("76B729")
+
+var _sprite: AnimatedSprite2D
 
 
 func _ready() -> void:
@@ -14,6 +16,26 @@ func _ready() -> void:
 	var zone: Area2D = $ZoneInteraction
 	zone.area_entered.connect(_on_zone_area_entered)
 	zone.area_exited.connect(_on_zone_area_exited)
+	_creer_sprite()
+
+
+func _creer_sprite() -> void:
+	var frames := SpriteFrames.new()
+	frames.add_animation("marche")
+	frames.set_animation_speed("marche", 7.0)
+	frames.set_animation_loop("marche", true)
+	frames.add_frame("marche", load("res://assets/oryn_marche_1.png"))
+	frames.add_frame("marche", load("res://assets/oryn_marche_2.png"))
+	_sprite = AnimatedSprite2D.new()
+	_sprite.name = "OrynPixel"
+	_sprite.sprite_frames = frames
+	_sprite.animation = "marche"
+	_sprite.scale = Vector2(0.8, 0.8)
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_sprite.z_index = 5
+	add_child(_sprite)
+	_sprite.stop()
+	_sprite.frame = 0
 
 
 func _physics_process(_delta: float) -> void:
@@ -22,6 +44,13 @@ func _physics_process(_delta: float) -> void:
 	else:
 		velocity = Input.get_vector("gauche", "droite", "haut", "bas") * vitesse
 	move_and_slide()
+	if _sprite != null:
+		if velocity.length() > 1.0:
+			if not _sprite.is_playing():
+				_sprite.play("marche")
+		else:
+			_sprite.stop()
+			_sprite.frame = 0
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -44,10 +73,3 @@ func _on_zone_area_entered(cible: Area2D) -> void:
 func _on_zone_area_exited(cible: Area2D) -> void:
 	if cible.has_method("set_proche"):
 		cible.set_proche(false)
-
-
-func _draw() -> void:
-	draw_circle(Vector2.ZERO, 18, couleur)
-	draw_arc(Vector2.ZERO, 18, 0, TAU, 32, Color("222E76"), 3.0)
-	draw_circle(Vector2(-6, -4), 3, Color("222E76"))
-	draw_circle(Vector2(6, -4), 3, Color("222E76"))
