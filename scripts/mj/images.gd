@@ -15,6 +15,7 @@ static func texture(nom: String) -> Texture2D:
 
 ## Dessine une image centrée sur « centre », à la hauteur voulue (proportions gardées).
 static func poser(ci: CanvasItem, nom: String, centre: Vector2, hauteur: float, teinte := Color.WHITE) -> void:
+	ci.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var t := texture(nom)
 	var taille := t.get_size() * (hauteur / t.get_height())
 	ci.draw_texture_rect(t, Rect2(centre - taille / 2, taille), false, teinte)
