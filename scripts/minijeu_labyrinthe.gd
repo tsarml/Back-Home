@@ -152,7 +152,7 @@ func _construire() -> void:
 	dialogue_panel.size = Vector2(760, 75)
 	dialogue_panel.add_theme_stylebox_override("panel", titre_style)
 	hud.add_child(dialogue_panel)
-	_label_consigne = creer_label(dialogue_panel, Vector2(18, 16), 13, Color("263B34"))
+	_label_consigne = creer_label(dialogue_panel, Vector2(18, 16), 20, Color("263B34"))
 	_label_consigne.size = Vector2(720, 48)
 	_label_consigne.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
