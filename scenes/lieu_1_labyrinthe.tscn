@@ -5,38 +5,40 @@
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://dlmcs2nck602f" path="res://assets/lieu_labyrinthe_fond.png" id="6"]
 
-[node name="Labyrinthe" type="Node2D" unique_id=1649079112]
+[node name="Labyrinthe" type="Node2D" unique_id=1321921303]
 script = ExtResource("1")
 nom_lieu = "labyrinthe"
 titre = "Labyrinthe d'herbe"
 couleur_fond = Color(0.961, 0.902, 0.784, 1)
+background_texture = ExtResource("6")
 dialogue_arrivee = "laby_arrivee"
 minijeu_scene = "res://scenes/minijeux/minijeu_labyrinthe.tscn"
 minijeu_nom = "labyrinthe"
 lancement_auto = false
 
-[node name="Depart" type="Marker2D" parent="." unique_id=1798265838]
+[node name="Depart" type="Marker2D" parent="." unique_id=11155292]
 position = Vector2(640, 540)
 
-[node name="Retour" parent="." unique_id=711379818 instance=ExtResource("4")]
+[node name="Retour" parent="." unique_id=764583649 instance=ExtResource("4")]
 position = Vector2(640, 664)
 destination = "res://scenes/carte.tscn"
 point_arrivee = "DepuisLabyrinthe"
 libelle = "Retour à la carte"
 taille = Vector2(260, 90)
 
-[node name="Pnj0" parent="." unique_id=1522766547 instance=ExtResource("3")]
-position = Vector2(380, 300)
+[node name="Pnj0" parent="." unique_id=543763524 instance=ExtResource("3")]
+position = Vector2(642, 330)
 nom_affiche = "Mama Frog"
 dialogue_id = "frog"
 dialogue_apres = "frog_apres"
 drapeau_apres = "minijeu_labyrinthe_reussi"
 
-[node name="Borne" parent="." unique_id=1332741033 instance=ExtResource("5")]
-position = Vector2(920, 300)
+[node name="Borne" parent="." unique_id=1983393020 instance=ExtResource("5")]
+position = Vector2(640, 165)
 libelle = "Défi"
 
-[node name="Joueur" parent="." unique_id=1239243 instance=ExtResource("2")]
+[node name="Joueur" parent="." unique_id=1674425801 instance=ExtResource("2")]
 position = Vector2(640, 540)
 scale = Vector2(0.08, 0.08)
