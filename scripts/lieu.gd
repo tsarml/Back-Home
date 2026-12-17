@@ -18,6 +18,7 @@ extends Node2D
 @export var nom_lieu := "lieu"
 @export var titre := "Lieu"
 @export var couleur_fond := Color("F3EFE6")
+@export var background_texture: Texture2D
 @export var dialogue_arrivee := ""
 @export_file("*.tscn") var minijeu_scene := ""
 @export var minijeu_nom := ""
@@ -30,12 +31,14 @@ var _label_hud: Label
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(couleur_fond)
+	_creer_fond()
 	_creer_murs()
 	_creer_hud()
 	_placer_joueur()
 	if has_node("Borne"):
 		get_node("Borne").active.connect(lancer_minijeu)
 	GameState.objet_ajoute.connect(_on_objet_ajoute)
+	GameState.drapeau_pose.connect(_on_progression_changee)
 	_sequence_arrivee()
 
 
@@ -98,25 +101,47 @@ func _creer_murs() -> void:
 		murs.add_child(forme)
 
 
+func _creer_fond() -> void:
+	if background_texture == null:
+		return
+	var fond := Sprite2D.new()
+	fond.name = "FondGraphique"
+	fond.texture = background_texture
+	fond.position = taille_ecran / 2.0
+	fond.z_index = -100
+	fond.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(fond)
+
+
 func _creer_hud() -> void:
+	# Les titres et les cadres du HUD sont déjà dessinés dans les maquettes.
+	# On ne dessine ici que le remplissage dynamique des trois indicateurs.
 	var couche := CanvasLayer.new()
+	couche.name = "HUDProgression"
 	couche.layer = 10
 	add_child(couche)
-	_label_hud = Label.new()
-	_label_hud.position = Vector2(24, 16)
-	_label_hud.add_theme_font_size_override("font_size", 22)
-	_label_hud.add_theme_color_override("font_color", Color("222E76"))
-	couche.add_child(_label_hud)
+	for i in 3:
+		var case := ColorRect.new()
+		case.name = "Epreuve%d" % (i + 1)
+		case.position = Vector2(1167 + i * 30, 29)
+		case.size = Vector2(17, 17)
+		case.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		couche.add_child(case)
 	_maj_hud()
 
 
 func _maj_hud() -> void:
-	var objets := ", ".join(PackedStringArray(GameState.inventaire))
-	var texte := titre
-	if objets != "":
-		texte += "   |   Objets : " + objets
-	_label_hud.text = texte
+	var couche := get_node_or_null("HUDProgression")
+	if couche == null:
+		return
+	var noms := ["labyrinthe", "sable", "enigmes"]
+	for i in 3:
+		var case := couche.get_node("Epreuve%d" % (i + 1)) as ColorRect
+		case.color = Color("91C57A") if GameState.minijeu_reussi(noms[i]) else Color(0, 0, 0, 0)
 
+
+func _on_progression_changee(_nom: String) -> void:
+	_maj_hud()
 
 func _on_objet_ajoute(_nom: String) -> void:
 	_maj_hud()
