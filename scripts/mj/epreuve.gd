@@ -32,7 +32,8 @@ func echouer(raison: String, image := "") -> void:
 		return
 	bloque = true
 	echoue.emit(raison)
-	jouer_son(130.0, 0.5)
+	AudioManager.jouer_voix("Oryn")
+	AudioManager.jouer("echec")
 	secouer()
 
 	var couche := CanvasLayer.new()
@@ -65,7 +66,6 @@ func echouer(raison: String, image := "") -> void:
 func reussir(score: int) -> void:
 	if not peut_jouer():
 		return
-	jouer_son(880.0, 0.4)
 	terminer(true, score)
 
 
@@ -96,26 +96,6 @@ func secouer(force := 12.0) -> void:
 		var ecart := Vector2(randf_range(-force, force), randf_range(-force, force))
 		t.tween_property(self, "position", ecart, 0.04)
 	t.tween_property(self, "position", Vector2.ZERO, 0.04)
-
-
-## Petit « bip » fabriqué par le code : aucun fichier son nécessaire.
-func jouer_son(frequence: float, duree := 0.12) -> void:
-	const TAUX := 22050
-	var n := int(TAUX * duree)
-	var donnees := PackedByteArray()
-	donnees.resize(n * 2)
-	for i in n:
-		var volume := 0.25 * (1.0 - float(i) / n)
-		donnees.encode_s16(i * 2, int(sin(TAU * frequence * i / TAUX) * volume * 32767))
-	var flux := AudioStreamWAV.new()
-	flux.format = AudioStreamWAV.FORMAT_16_BITS
-	flux.mix_rate = TAUX
-	flux.data = donnees
-	var lecteur := AudioStreamPlayer.new()
-	lecteur.stream = flux
-	add_child(lecteur)
-	lecteur.finished.connect(lecteur.queue_free)
-	lecteur.play()
 
 
 func creer_label(parent: Node, pos: Vector2, taille: int, couleur: Color) -> Label:

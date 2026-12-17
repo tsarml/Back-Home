@@ -20,6 +20,7 @@ func terminer(reussi: bool, score: int) -> void:
 	if _termine:
 		return
 	_termine = true
+	AudioManager.jouer("reussite" if reussi else "echec")
 	var nom := GameState.minijeu_en_cours
 	if nom == "":
 		nom = nom_minijeu

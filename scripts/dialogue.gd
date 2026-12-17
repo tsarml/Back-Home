@@ -11,6 +11,7 @@ signal dialogue_fini
 
 const FICHIER := "res://dialogues/dialogues.json"
 const POLICE_PIXEL: Font = preload("res://assets/fonts/PixelMonoFallback.ttf")
+const INTERVALLE_MARMONNEMENT := 0.12
 
 ## Vrai pendant qu'un dialogue est affiché : le joueur ne peut pas bouger.
 var actif := false
@@ -19,6 +20,8 @@ var _donnees: Dictionary = {}
 var _lignes: Array = []
 var _index := 0
 var _effets: Dictionary = {}
+var _nom_dialogue := ""
+var _temps_marmonnement := 0.0
 var _panneau: PanelContainer
 var _label_nom: Label
 var _label_texte: Label
@@ -44,13 +47,26 @@ func dire(nom: String, texte: String) -> void:
 	await _jouer_donnees(nom, [texte], {})
 
 
+func interrompre() -> void:
+	if not actif:
+		return
+	if _tween != null and _tween.is_running():
+		_tween.kill()
+	_panneau.visible = false
+	actif = false
+	_effets.clear()
+	dialogue_fini.emit()
+
+
 func _jouer_donnees(nom: String, lignes: Array, effets: Dictionary) -> void:
 	if actif or lignes.is_empty():
 		return
 	actif = true
 	_lignes = lignes
 	_effets = effets
+	_nom_dialogue = nom
 	_index = 0
+	_temps_marmonnement = 0.0
 	_label_nom.text = nom
 	_label_nom.visible = nom != ""
 	_panneau.visible = true
@@ -62,10 +78,21 @@ func _afficher_ligne() -> void:
 	var texte := str(_lignes[_index])
 	_label_texte.text = texte
 	_label_texte.visible_ratio = 0.0
+	_temps_marmonnement = 0.0
 	if _tween:
 		_tween.kill()
 	_tween = create_tween()
 	_tween.tween_property(_label_texte, "visible_ratio", 1.0, maxf(0.2, texte.length() * 0.02))
+
+
+func _process(delta: float) -> void:
+	if not actif or _label_texte.visible_ratio >= 1.0:
+		_temps_marmonnement = 0.0
+		return
+	_temps_marmonnement += delta
+	if _temps_marmonnement >= INTERVALLE_MARMONNEMENT:
+		_temps_marmonnement = 0.0
+		AudioManager.jouer_voix(_nom_dialogue)
 
 
 func _input(event: InputEvent) -> void:
@@ -73,6 +100,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("interagir"):
 		get_viewport().set_input_as_handled()
+		AudioManager.jouer("valider")
 		if _label_texte.visible_ratio < 1.0:
 			_tween.kill()
 			_label_texte.visible_ratio = 1.0

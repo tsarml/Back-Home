@@ -3,6 +3,8 @@ extends Node
 ## Il mémorise l'avancement : drapeaux, objets, résultats des minijeux.
 ## Il définit aussi les touches du jeu (voir _creer_actions).
 
+const SCENE_CARTE := "res://scenes/carte.tscn"
+
 signal drapeau_pose(nom: String)
 signal objet_ajoute(nom: String)
 
@@ -25,6 +27,35 @@ func _ready() -> void:
 	_creer_actions()
 
 
+func _input(event: InputEvent) -> void:
+	if not event.is_action_pressed("retour_carte", false):
+		return
+	var scene := get_tree().current_scene
+	if scene == null or scene.scene_file_path == SCENE_CARTE or Transition.occupe:
+		return
+	get_viewport().set_input_as_handled()
+	revenir_a_la_carte(scene.scene_file_path)
+
+
+func revenir_a_la_carte(chemin_scene: String) -> void:
+	if chemin_scene.begins_with("res://scenes/minijeux/") and lieu_retour != "":
+		chemin_scene = lieu_retour
+	match chemin_scene:
+		"res://scenes/lieu_1_labyrinthe.tscn":
+			point_arrivee = "DepuisLabyrinthe"
+		"res://scenes/lieu_2_sable.tscn":
+			point_arrivee = "DepuisSable"
+		"res://scenes/lieu_3_conduit.tscn":
+			point_arrivee = "DepuisConduit"
+		_:
+			point_arrivee = "Depart"
+	minijeu_en_cours = ""
+	lieu_retour = ""
+	Transition.aller_vers(SCENE_CARTE)
+	if Dialogue.actif:
+		Dialogue.interrompre()
+
+
 # --- Drapeaux ---------------------------------------------------------------
 
 func poser_drapeau(nom: String, valeur: bool = true) -> void:
@@ -42,6 +73,7 @@ func ajouter_objet(nom: String) -> void:
 	if nom in inventaire:
 		return
 	inventaire.append(nom)
+	AudioManager.jouer("objet")
 	objet_ajoute.emit(nom)
 
 
@@ -94,6 +126,7 @@ func _creer_actions() -> void:
 		"gauche": [KEY_LEFT, KEY_A],
 		"droite": [KEY_RIGHT, KEY_D],
 		"interagir": [KEY_E, KEY_SPACE, KEY_ENTER],
+		"retour_carte": [KEY_M],
 	}
 	for action in touches:
 		if not InputMap.has_action(action):

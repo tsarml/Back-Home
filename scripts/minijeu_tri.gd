@@ -66,11 +66,11 @@ func _nouvel_objet() -> void:
 ## Retours à compléter pendant la séance « game feel » :
 ## tween, son, particules, secousse de caméra...
 func retour_succes() -> void:
-	pass
+	AudioManager.jouer("bonne")
 
 
 func retour_echec() -> void:
-	pass
+	AudioManager.jouer("mauvaise")
 
 
 func _draw() -> void:

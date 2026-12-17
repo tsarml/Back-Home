@@ -84,7 +84,7 @@ func ouvrir_carte() -> void:
 	_reste_carte = duree_carte
 	_couche_carte.visible = true
 	_dessin_carte.queue_redraw()
-	jouer_son(440.0, 0.2)
+	AudioManager.jouer("carte")
 	_maj_texte()
 
 
@@ -98,7 +98,7 @@ func sauter(cote: int) -> void:
 	if not peut_jouer() or en_saut or carte_visible or etape >= nombre_etapes:
 		return
 	en_saut = true
-	jouer_son(330.0, 0.1)
+	AudioManager.jouer("saut")
 	await _animer_saut(position_case(etape, cote))
 	_atterrir(cote)
 
@@ -116,13 +116,14 @@ func _animer_saut(cible: Vector2) -> void:
 ## Détection de la case d'atterrissage.
 func _atterrir(cote: int) -> void:
 	if cote != chemin[etape]:
+		AudioManager.jouer("plouf")
 		var t := create_tween()
 		t.tween_property(self, "_enfoncement", 1.0, 0.5)
 		echouer("Sable mouvant ! Oryn s'est enfoncée.", "oryn_peur")
 		return   # en_saut reste vrai jusqu'au redémarrage
 	_stables[etape] = cote
 	etape += 1
-	jouer_son(600.0, 0.1)
+	AudioManager.jouer("bloup")
 	_maj_texte()
 	if etape >= nombre_etapes:
 		await _animer_saut(ARRIVEE)

@@ -40,6 +40,7 @@ var _boutons: Array[Button] = []
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("2B2B33"))
+	AudioManager.jouer("toile")
 	image_reussite = "maison_oryn"
 	_construire_interface()
 	recommencer()
@@ -88,6 +89,8 @@ func _afficher_enigme() -> void:
 
 
 func _selectionner(i: int) -> void:
+	if i != choix:
+		AudioManager.jouer("curseur", -9.0)
 	choix = i
 	for j in _boutons.size():
 		_boutons[j].modulate = Color("E8D879") if j == choix else Color.WHITE
@@ -97,14 +100,16 @@ func _selectionner(i: int) -> void:
 func repondre(i: int) -> void:
 	if not peut_jouer() or _en_pause:
 		return
+	AudioManager.jouer("clic")
 	_selectionner(i)
 	if i != bonne:
+		AudioManager.jouer("mauvaise")
 		_boutons[i].modulate = Color("E4572E")
 		echouer("Mauvaise réponse ! Bitsy a dévoré Oryn.", "bitsy_mange")
 		return
 	_en_pause = true
+	AudioManager.jouer("bonne")
 	_boutons[i].modulate = Color("76B729")
-	jouer_son(660.0, 0.25)
 	numero += 1
 	if numero >= ENIGMES.size():
 		_liberer()

@@ -33,6 +33,7 @@ func _on_body_entered(corps: Node2D) -> void:
 	if destination == "":
 		Dialogue.dire("", "Ce lieu reste à construire.")
 		return
+	AudioManager.jouer("porte")
 	GameState.point_arrivee = point_arrivee
 	Transition.aller_vers(destination)
 

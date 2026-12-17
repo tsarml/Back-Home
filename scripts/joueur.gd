@@ -8,6 +8,7 @@ extends CharacterBody2D
 @export var couleur := Color("76B729")
 
 var _sprite: AnimatedSprite2D
+var _temps_pas := 0.0
 
 
 func _ready() -> void:
@@ -39,12 +40,19 @@ func _creer_sprite() -> void:
 	_sprite.frame = 0
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if Dialogue.actif or Transition.occupe:
 		velocity = Vector2.ZERO
 	else:
 		velocity = Input.get_vector("gauche", "droite", "haut", "bas") * vitesse
 	move_and_slide()
+	if get_real_velocity().length() > 1.0:
+		_temps_pas += delta
+		if _temps_pas >= 0.32:
+			AudioManager.jouer("pas", -12.0)
+			_temps_pas = 0.0
+	else:
+		_temps_pas = 0.0
 	if _sprite != null:
 		if velocity.length() > 1.0:
 			if not _sprite.is_playing():
@@ -62,6 +70,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		for cible in zone.get_overlapping_areas():
 			if cible.has_method("interagir"):
 				get_viewport().set_input_as_handled()
+				AudioManager.jouer("clic")
 				cible.interagir()
 				return
 

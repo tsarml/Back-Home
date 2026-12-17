@@ -22,6 +22,7 @@ func aller_vers(chemin: String, duree: float = 0.35) -> void:
 	if occupe:
 		return
 	occupe = true
+	AudioManager.jouer("transition")
 	var fermeture := create_tween()
 	fermeture.tween_property(_rideau, "modulate:a", 1.0, duree)
 	await fermeture.finished

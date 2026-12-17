@@ -23,6 +23,7 @@ var pos_tetard := Vector2.ZERO
 
 var _pose := "oryn_devant"
 var _phase := 0.0
+var _temps_pas := 0.0
 var _persos: Node2D
 var _label_temps: Label
 var _label_consigne: Label
@@ -173,7 +174,8 @@ func _on_tetard(corps: Node2D) -> void:
 		return
 	tetard_trouve = true
 	_label_consigne.text = "Rakoto est avec toi ! Retourne à la sortie, à gauche."
-	jouer_son(660.0, 0.25)
+	AudioManager.jouer("apparition")
+	AudioManager.jouer_voix("Rakoto")
 
 
 func _on_sortie(corps: Node2D) -> void:
@@ -192,16 +194,22 @@ func _physics_process(delta: float) -> void:
 	oryn.velocity = direction * vitesse
 	oryn.move_and_slide()
 	if direction != Vector2.ZERO:
+		_temps_pas += delta
+		if _temps_pas >= 0.32:
+			AudioManager.jouer("pas", -12.0)
+			_temps_pas = 0.0
 		_phase += delta * 14.0
 		if tetard_trouve:
 			_pose = "oryn_tetard"
 		else:
 			_pose = "oryn_en_route" if direction.y < 0 else "oryn_devant"
+	else:
+		_temps_pas = 0.0
 
 	var avant := ceili(temps)
 	temps = maxf(0.0, temps - delta)
 	if ceili(temps) != avant and temps > 0.0 and temps <= 10.0:
-		jouer_son(520.0, 0.08)
+		AudioManager.jouer("tictac", -8.0)
 	_maj_affichage()
 	if temps <= 0.0:
 		echouer("Temps écoulé !", "mama_pleure")
