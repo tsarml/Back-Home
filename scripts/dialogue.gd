@@ -10,6 +10,7 @@ extends CanvasLayer
 signal dialogue_fini
 
 const FICHIER := "res://dialogues/dialogues.json"
+const POLICE_PIXEL: Font = preload("res://assets/fonts/PixelMonoFallback.ttf")
 
 ## Vrai pendant qu'un dialogue est affiché : le joueur ne peut pas bouger.
 var actif := false
@@ -109,8 +110,10 @@ func _charger() -> void:
 func _construire() -> void:
 	_panneau = PanelContainer.new()
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("222E76")
-	style.set_corner_radius_all(14)
+	style.bg_color = Color("F4EBD9")
+	style.border_color = Color("30483F")
+	style.set_border_width_all(4)
+	style.set_corner_radius_all(0)
 	style.set_content_margin_all(18)
 	_panneau.add_theme_stylebox_override("panel", style)
 	add_child(_panneau)
@@ -126,20 +129,23 @@ func _construire() -> void:
 	_panneau.add_child(boite)
 
 	_label_nom = Label.new()
-	_label_nom.add_theme_font_size_override("font_size", 24)
-	_label_nom.add_theme_color_override("font_color", Color("76B729"))
+	_label_nom.add_theme_font_override("font", POLICE_PIXEL)
+	_label_nom.add_theme_font_size_override("font_size", 18)
+	_label_nom.add_theme_color_override("font_color", Color("986B4F"))
 	boite.add_child(_label_nom)
 
 	_label_texte = Label.new()
-	_label_texte.add_theme_font_size_override("font_size", 26)
-	_label_texte.add_theme_color_override("font_color", Color.WHITE)
+	_label_texte.add_theme_font_override("font", POLICE_PIXEL)
+	_label_texte.add_theme_font_size_override("font_size", 16)
+	_label_texte.add_theme_color_override("font_color", Color("263B34"))
 	_label_texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label_texte.custom_minimum_size = Vector2(1100, 70)
 	boite.add_child(_label_texte)
 
 	var aide := Label.new()
 	aide.text = "Appuyez sur E, Espace ou Entrée"
-	aide.add_theme_font_size_override("font_size", 16)
-	aide.add_theme_color_override("font_color", Color(1, 1, 1, 0.6))
+	aide.add_theme_font_override("font", POLICE_PIXEL)
+	aide.add_theme_font_size_override("font_size", 10)
+	aide.add_theme_color_override("font_color", Color("59786B"))
 	aide.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	boite.add_child(aide)
