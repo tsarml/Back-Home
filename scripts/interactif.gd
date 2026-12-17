@@ -22,19 +22,22 @@ func set_proche(valeur: bool) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(-22, -22, 44, 44), Color("F5B700"))
-	draw_rect(Rect2(-22, -22, 44, 44), Color("222E76"), false, 3.0)
-	_dessiner_texte(libelle, Vector2(0, -34))
+	var rect := Rect2(-25, -18, 50, 36)
+	draw_rect(rect, Color("F4EBD9"))
+	draw_rect(rect, Color("30483F"), false, 3.0)
+	draw_rect(Rect2(-19, -12, 38, 24), Color("D9C9A8"), false, 1.0)
+	_dessiner_texte(libelle, Vector2(0, -28))
 	_dessiner_invite()
 
 
 func _dessiner_texte(texte: String, position_texte: Vector2) -> void:
 	draw_string(ThemeDB.fallback_font, position_texte - Vector2(60, 0), texte,
-			HORIZONTAL_ALIGNMENT_CENTER, 120, 18, Color("222E76"))
+			HORIZONTAL_ALIGNMENT_CENTER, 120, 14, Color("263B34"))
 
 
 func _dessiner_invite() -> void:
 	if proche:
-		draw_circle(Vector2(0, -66), 14, Color("222E76"))
-		draw_string(ThemeDB.fallback_font, Vector2(-14, -60), "E",
-				HORIZONTAL_ALIGNMENT_CENTER, 28, 18, Color.WHITE)
+		draw_rect(Rect2(-10, -58, 20, 20), Color("F4EBD9"))
+		draw_rect(Rect2(-10, -58, 20, 20), Color("30483F"), false, 2.0)
+		draw_string(ThemeDB.fallback_font, Vector2(-4, -43), "E",
+				HORIZONTAL_ALIGNMENT_CENTER, 8, 12, Color("263B34"))
