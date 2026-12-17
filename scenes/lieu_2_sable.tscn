@@ -1,13 +1,13 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://doj7je1n2jg5w"]
 
-[ext_resource type="Script" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
-[ext_resource type="Texture2D" path="res://assets/lieu_sable_fond.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://b4s1i4wqmy1hc" path="res://assets/lieu_sable_fond.png" id="6"]
 
-[node name="Sable" type="Node2D"]
+[node name="Sable" type="Node2D" unique_id=1366569236]
 script = ExtResource("1")
 nom_lieu = "sable"
 titre = "Le sable mouvant"
@@ -18,33 +18,32 @@ minijeu_scene = "res://scenes/minijeux/minijeu_sable.tscn"
 minijeu_nom = "sable"
 lancement_auto = false
 
-[node name="Depart" type="Marker2D" parent="."]
+[node name="Depart" type="Marker2D" parent="." unique_id=1021225698]
 position = Vector2(640, 540)
 
-[node name="Retour" parent="." instance=ExtResource("4")]
+[node name="Retour" parent="." unique_id=827478227 instance=ExtResource("4")]
 position = Vector2(640, 664)
 destination = "res://scenes/carte.tscn"
 point_arrivee = "DepuisSable"
 libelle = "Retour à la carte"
 taille = Vector2(260, 90)
 
-[node name="Pnj0" parent="." instance=ExtResource("3")]
+[node name="Pnj0" parent="." unique_id=1420001637 instance=ExtResource("3")]
 position = Vector2(540, 620)
 nom_affiche = "Vitsika"
 dialogue_id = "vitsika"
-dialogue_apres = ""
-drapeau_apres = ""
 
-[node name="Pnj1" parent="." instance=ExtResource("3")]
+[node name="Pnj1" parent="." unique_id=953500774 instance=ExtResource("3")]
 position = Vector2(640, 190)
 nom_affiche = "Rabbits"
 dialogue_id = "rabbit"
 dialogue_apres = "rabbit_apres"
 drapeau_apres = "minijeu_sable_reussi"
 
-[node name="Borne" parent="." instance=ExtResource("5")]
+[node name="Borne" parent="." unique_id=1077764909 instance=ExtResource("5")]
 position = Vector2(640, 320)
 libelle = "Défi"
 
-[node name="Joueur" parent="." instance=ExtResource("2")]
+[node name="Joueur" parent="." unique_id=1737024790 instance=ExtResource("2")]
 position = Vector2(640, 540)
+scale = Vector2(0.08, 0.08)
