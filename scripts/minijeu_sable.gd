@@ -32,6 +32,7 @@ var _label_info: Label
 
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	RenderingServer.set_default_clear_color(Color("E8D0A5"))
 	image_reussite = "lapins"
 	if not InputMap.has_action("carte"):
@@ -167,9 +168,50 @@ func _maj_texte() -> void:
 func _construire_interface() -> void:
 	var hud := CanvasLayer.new()
 	add_child(hud)
-	_label_info = creer_label(hud, Vector2(24, 16), 22, Color.BLACK)
-	_label_info.add_theme_constant_override("outline_size", 10)
-	_label_info.add_theme_color_override("font_outline_color", Color("F6E7C8"))
+
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color("F4EBD9")
+	panel_style.border_color = Color("30483F")
+	panel_style.set_border_width_all(3)
+	panel_style.set_corner_radius_all(0)
+
+	var titre_panel := Panel.new()
+	titre_panel.position = Vector2(20, 14)
+	titre_panel.size = Vector2(420, 44)
+	titre_panel.add_theme_stylebox_override("panel", panel_style)
+	hud.add_child(titre_panel)
+	var titre := creer_label(titre_panel, Vector2(10, 8), 12, Color("263B34"))
+	titre.text = "2. LE CHAMP DE SABLES MOUVANTS"
+
+	var carte_panel := Panel.new()
+	carte_panel.position = Vector2(870, 14)
+	carte_panel.size = Vector2(135, 44)
+	carte_panel.add_theme_stylebox_override("panel", panel_style)
+	hud.add_child(carte_panel)
+	var carte_label := creer_label(carte_panel, Vector2(10, 8), 12, Color("263B34"))
+	carte_label.text = "CARTE [C]"
+
+	var progression_noms := ["labyrinthe", "sable", "enigmes"]
+	for i in 3:
+		var slot := Panel.new()
+		var slot_style := StyleBoxFlat.new()
+		slot_style.bg_color = Color("91C57A") if GameState.minijeu_reussi(progression_noms[i]) else Color("EAE0C8")
+		slot_style.border_color = Color("30483F")
+		slot_style.set_border_width_all(3)
+		slot_style.set_corner_radius_all(0)
+		slot.add_theme_stylebox_override("panel", slot_style)
+		slot.position = Vector2(1164 + i * 30, 27)
+		slot.size = Vector2(23, 25)
+		hud.add_child(slot)
+
+	var info_panel := Panel.new()
+	info_panel.position = Vector2(20, 610)
+	info_panel.size = Vector2(500, 90)
+	info_panel.add_theme_stylebox_override("panel", panel_style)
+	hud.add_child(info_panel)
+	_label_info = creer_label(info_panel, Vector2(16, 12), 11, Color("263B34"))
+	_label_info.size = Vector2(460, 66)
+	_label_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	_couche_carte = CanvasLayer.new()
 	_couche_carte.layer = 5
@@ -200,10 +242,10 @@ func _dessiner_carte() -> void:
 
 
 func _draw() -> void:
-	draw_texture_rect(Images.texture("sol_sable"), Rect2(0, 0, 1280, 720), false)
+	draw_texture_rect(Images.texture("grass_field"), Rect2(0, 0, 1280, 720), false)
 	draw_texture_rect(Images.texture("champ_sable"), Rect2(390, 145, 500, 490), false)
-	Images.poser(self, "maison_lapin", Vector2(640, 90), 150)
-	Images.poser(self, "fourmi", Vector2(470, 665), 80)
+	Images.poser(self, "maison_lapin", Vector2(640, 90), 105)
+	Images.poser(self, "fourmi", Vector2(470, 665), 38)
 	# Toutes les cases se ressemblent : impossible de deviner.
 	for i in nombre_etapes:
 		for cote in 2:
@@ -211,12 +253,12 @@ func _draw() -> void:
 			Images.poser(self, _image_case(i, cote), position_case(i, cote), HAUTEUR_CASE, teinte)
 	var arrive := etape >= nombre_etapes
 	if arrive:
-		Images.poser(self, "lapins", Vector2(820, 100), 130)
+		Images.poser(self, "lapins", Vector2(820, 100), 78)
 	var pose := "oryn_en_route"
 	if _enfoncement > 0.0:
 		pose = "oryn_peur"
 	elif en_saut or arrive:
 		pose = "oryn_rentre"
-	var hauteur := 100.0 * (1.0 - _enfoncement * 0.7)
+	var hauteur := 42.0 * (1.0 - _enfoncement * 0.7)
 	var centre := _pos + Vector2(0, -28 - _hauteur + _enfoncement * 30)
 	Images.poser(self, pose, centre, hauteur, Color(1, 1, 1, 1.0 - _enfoncement * 0.5))
