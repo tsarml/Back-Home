@@ -213,7 +213,7 @@ func _construire_interface() -> void:
 	_label_info.size = Vector2(460, 66)
 	_label_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
-	_couche_carte = CanvasLayer.new()
+	_couche_carte    = CanvasLayer.new()
 	_couche_carte.layer = 5
 	_couche_carte.visible = false
 	add_child(_couche_carte)
