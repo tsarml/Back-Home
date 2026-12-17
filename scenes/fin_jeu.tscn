@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/fin_jeu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/fin_jeu_screen.png" id="2"]
+
+[node name="FinJeu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Fond" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 0
+texture_filter = 1
+mouse_filter = 2
+
+[node name="Rejouer" type="Button" parent="."]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 410.0
+offset_right = 630.0
+offset_bottom = 468.0
+flat = true
+focus_mode = 0
+text = ""
+
+[node name="Quitter" type="Button" parent="."]
+layout_mode = 0
+offset_left = 650.0
+offset_top = 410.0
+offset_right = 870.0
+offset_bottom = 468.0
+flat = true
+focus_mode = 0
+text = ""
