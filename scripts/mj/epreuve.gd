@@ -1,5 +1,7 @@
 class_name Epreuve
 extends Minijeu
+
+const POLICE_PIXEL: Font = preload("res://assets/fonts/PixelMonoFallback.ttf")
 ## Base commune aux trois mini-jeux de Leila.
 ## Hérite du Minijeu de l'équipe : la réussite passe par terminer(true, score).
 ## Un échec ne quitte PAS le mini-jeu : il le fait recommencer.
@@ -36,22 +38,23 @@ func echouer(raison: String, image := "") -> void:
 	var couche := CanvasLayer.new()
 	couche.layer = 15
 	add_child(couche)
-	var fond := ColorRect.new()
-	fond.color = Color(0.45, 0.12, 0.12, 0.0)
-	couche.add_child(fond)
-	fond.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var texte := creer_label(couche, Vector2(0, 500 if image != "" else 300), 44, Color.WHITE)
-	texte.size = Vector2(1280, 120)
-	texte.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	texte.text = raison + "\nOn recommence..."
-	texte.modulate.a = 0.0
-	var fondu := create_tween().set_parallel()
-	if image != "":
-		var vignette := _vignette(couche, image, Rect2(440, 80, 400, 400))
-		vignette.modulate.a = 0.0
-		fondu.tween_property(vignette, "modulate:a", 1.0, 0.3).set_delay(0.5)
-	fondu.tween_property(fond, "color:a", 0.85, 0.5).set_delay(0.4)
-	fondu.tween_property(texte, "modulate:a", 1.0, 0.3).set_delay(0.5)
+	if image == "bitsy_mange":
+		var ecran := TextureRect.new()
+		ecran.texture = load("res://assets/game_over_screen.png")
+		ecran.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ecran.stretch_mode = TextureRect.STRETCH_SCALE
+		ecran.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		ecran.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		couche.add_child(ecran)
+	else:
+		var fond := ColorRect.new()
+		fond.color = Color(0.13, 0.20, 0.17, 0.88)
+		couche.add_child(fond)
+		fond.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var texte := creer_label(couche, Vector2(0, 300), 24, Color("F4EBD9"))
+		texte.size = Vector2(1280, 120)
+		texte.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		texte.text = raison + "\\nOn recommence..."
 
 	await get_tree().create_timer(DUREE_ECHEC).timeout
 	couche.queue_free()
@@ -118,6 +121,7 @@ func jouer_son(frequence: float, duree := 0.12) -> void:
 func creer_label(parent: Node, pos: Vector2, taille: int, couleur: Color) -> Label:
 	var label := Label.new()
 	label.position = pos
+	label.add_theme_font_override("font", POLICE_PIXEL)
 	label.add_theme_font_size_override("font_size", taille)
 	label.add_theme_color_override("font_color", couleur)
 	parent.add_child(label)
