@@ -27,6 +27,10 @@ func terminer(reussi: bool, score: int) -> void:
 	fini.emit(reussi, score)
 	_afficher_resultat(reussi, score)
 	await get_tree().create_timer(1.6).timeout
+	if reussi and nom == "enigmes":
+		GameState.minijeu_en_cours = ""
+		Transition.aller_vers("res://scenes/fin_jeu.tscn")
+		return
 	retour()
 
 
@@ -44,9 +48,9 @@ func _afficher_resultat(reussi: bool, score: int) -> void:
 	add_child(couche)
 	var fond := ColorRect.new()
 	if reussi:
-		fond.color = Color(0.13, 0.18, 0.46, 0.88)
+		fond.color = Color(0.13, 0.20, 0.17, 0.88)
 	else:
-		fond.color = Color(0.45, 0.12, 0.12, 0.88)
+		fond.color = Color(0.13, 0.20, 0.17, 0.88)
 	couche.add_child(fond)
 	fond.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
@@ -58,7 +62,8 @@ func _afficher_resultat(reussi: bool, score: int) -> void:
 	texte.text += "\nScore : " + str(score)
 	texte.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	texte.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	texte.add_theme_font_size_override("font_size", 56)
-	texte.add_theme_color_override("font_color", Color.WHITE)
+	texte.add_theme_font_override("font", preload("res://assets/fonts/PixelMonoFallback.ttf"))
+	texte.add_theme_font_size_override("font_size", 28)
+	texte.add_theme_color_override("font_color", Color("F4EBD9"))
 	couche.add_child(texte)
 	texte.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
