@@ -14,6 +14,7 @@ func _ready() -> void:
 	add_to_group("joueur")
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	var zone: Area2D = $ZoneInteraction
+	zone.global_scale = Vector2.ONE
 	zone.area_entered.connect(_on_zone_area_entered)
 	zone.area_exited.connect(_on_zone_area_exited)
 	_creer_sprite()

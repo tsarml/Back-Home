@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
 [ext_resource type="Texture2D" uid="uid://b4s1i4wqmy1hc" path="res://assets/lieu_sable_fond.png" id="6"]
 
-[node name="Sable" type="Node2D" unique_id=1366569236]
+[node name="Sable" type="Node2D" unique_id=1155033277]
 script = ExtResource("1")
 nom_lieu = "sable"
 titre = "Le sable mouvant"
@@ -18,32 +18,33 @@ minijeu_scene = "res://scenes/minijeux/minijeu_sable.tscn"
 minijeu_nom = "sable"
 lancement_auto = false
 
-[node name="Depart" type="Marker2D" parent="." unique_id=1021225698]
+[node name="Depart" type="Marker2D" parent="." unique_id=18792164]
 position = Vector2(640, 540)
 
-[node name="Retour" parent="." unique_id=827478227 instance=ExtResource("4")]
+[node name="Retour" parent="." unique_id=1382591997 instance=ExtResource("4")]
 position = Vector2(640, 664)
 destination = "res://scenes/carte.tscn"
 point_arrivee = "DepuisSable"
 libelle = "Retour à la carte"
 taille = Vector2(260, 90)
 
-[node name="Pnj0" parent="." unique_id=1420001637 instance=ExtResource("3")]
+[node name="Pnj0" parent="." unique_id=49221428 instance=ExtResource("3")]
 position = Vector2(540, 620)
 nom_affiche = "Vitsika"
 dialogue_id = "vitsika"
 
-[node name="Pnj1" parent="." unique_id=953500774 instance=ExtResource("3")]
+[node name="Pnj1" parent="." unique_id=115184616 instance=ExtResource("3")]
 position = Vector2(640, 190)
+scale = Vector2(2, 2)
 nom_affiche = "Rabbits"
 dialogue_id = "rabbit"
 dialogue_apres = "rabbit_apres"
 drapeau_apres = "minijeu_sable_reussi"
 
-[node name="Borne" parent="." unique_id=1077764909 instance=ExtResource("5")]
-position = Vector2(640, 320)
+[node name="Borne" parent="." unique_id=820393602 instance=ExtResource("5")]
+position = Vector2(640, 400)
 libelle = "Défi"
 
-[node name="Joueur" parent="." unique_id=1737024790 instance=ExtResource("2")]
+[node name="Joueur" parent="." unique_id=424879936 instance=ExtResource("2")]
 position = Vector2(640, 540)
 scale = Vector2(0.08, 0.08)

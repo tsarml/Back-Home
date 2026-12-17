@@ -42,7 +42,7 @@ func recommencer() -> void:
 	_pose = "oryn_devant"
 	oryn.position = depart
 	oryn.velocity = Vector2.ZERO
-
+	_label_consigne.text = "Trouve Rakoto le têtard !"
 	_maj_affichage()
 
 
@@ -147,7 +147,7 @@ func _construire() -> void:
 		hud.add_child(slot)
 
 	var dialogue_panel := Panel.new()
-	dialogue_panel.position = Vector2(20, 620)
+	dialogue_panel.position = Vector2(500, 620)
 	dialogue_panel.size = Vector2(760, 75)
 	dialogue_panel.add_theme_stylebox_override("panel", titre_style)
 	hud.add_child(dialogue_panel)

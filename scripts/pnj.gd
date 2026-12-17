@@ -24,6 +24,7 @@ func interagir() -> void:
 func _draw() -> void:
 	# Bitsi et les lapins sont déjà intégrés au décor de leurs maquettes.
 	if nom_affiche == "Bitsi" or nom_affiche == "Rabbits":
+		_dessiner_invite()
 		return
 	var sprite_name := "fourmi"
 	match nom_affiche:
