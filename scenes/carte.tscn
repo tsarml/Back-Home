@@ -3,48 +3,51 @@
 [ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
+[ext_resource type="Texture2D" uid="uid://bqmhkmhelxkea" path="res://assets/carte_jardin_fond.png" id="4"]
 
 [node name="Carte" type="Node2D" unique_id=1895981558]
 script = ExtResource("1")
 nom_lieu = "carte"
 titre = "Le jardin"
 couleur_fond = Color(0.953, 0.937, 0.902, 1)
+background_texture = ExtResource("4")
 dialogue_arrivee = "carte_intro"
 
 [node name="Depart" type="Marker2D" parent="." unique_id=48198835]
-position = Vector2(640, 600)
+position = Vector2(260, 575)
 
 [node name="DepuisLabyrinthe" type="Marker2D" parent="." unique_id=230890132]
-position = Vector2(260, 400)
+position = Vector2(400, 430)
 
 [node name="DepuisSable" type="Marker2D" parent="." unique_id=1302090339]
-position = Vector2(640, 400)
+position = Vector2(650, 545)
 
 [node name="DepuisConduit" type="Marker2D" parent="." unique_id=60554857]
-position = Vector2(1020, 400)
+position = Vector2(875, 550)
 
 [node name="SortieMarche" parent="." unique_id=903441107 instance=ExtResource("3")]
-position = Vector2(260, 230)
+position = Vector2(285, 285)
 destination = "res://scenes/lieu_1_labyrinthe.tscn"
 libelle = "Labyrinthe"
 message_bloque = "Suis le cri."
-taille = Vector2(220, 150)
+taille = Vector2(150, 115)
 
 [node name="SortieRiviere" parent="." unique_id=859295293 instance=ExtResource("3")]
-position = Vector2(640, 230)
+position = Vector2(640, 330)
 destination = "res://scenes/lieu_2_sable.tscn"
 libelle = "Sable mouvant"
 drapeau_requis = "a_carte"
 message_bloque = "Il te faut la carte de Mama Frog."
-taille = Vector2(220, 150)
+taille = Vector2(180, 135)
 
 [node name="SortieColline" parent="." unique_id=2118913839 instance=ExtResource("3")]
-position = Vector2(1020, 230)
+position = Vector2(1015, 455)
 destination = "res://scenes/lieu_3_conduit.tscn"
 libelle = "Conduit"
 drapeau_requis = "a_mange"
 message_bloque = "Reprends des forces chez les Rabbits."
-taille = Vector2(220, 150)
+taille = Vector2(170, 140)
 
 [node name="Joueur" parent="." unique_id=1755633302 instance=ExtResource("2")]
-position = Vector2(640, 600)
+position = Vector2(260, 575)
+scale = Vector2(0.07, 0.07)

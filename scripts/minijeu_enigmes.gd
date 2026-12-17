@@ -9,9 +9,9 @@ const ENIGMES := [
 		"bonne": 1,
 	},
 	{
-		"question": "Je ressemble à la terre ferme,\nmais pose le pied sur moi et je t'avale.\nQui suis-je ?",
-		"reponses": ["La flaque d'eau", "La feuille morte", "Le sable mouvant", "Le terrier"],
-		"bonne": 2,
+		"question": "Combien d'enfants a le PAPA LAPIN ?",
+		"reponses": ["2", "3", "1", "4"],
+		"bonne": 0,
 	},
 	{
 		"question": "Je suis tombée du ciel toute la nuit,\net c'est à cause de moi que tu es loin de chez toi.\nQui suis-je ?",
