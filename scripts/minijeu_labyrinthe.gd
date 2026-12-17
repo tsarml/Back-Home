@@ -29,6 +29,7 @@ var _label_consigne: Label
 
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	RenderingServer.set_default_clear_color(Color("8EAD8A"))
 	image_reussite = "mama_rakoto"
 	_construire()
@@ -111,11 +112,48 @@ func _construire() -> void:
 
 	var hud := CanvasLayer.new()
 	add_child(hud)
-	_label_consigne = creer_label(hud, Vector2(58, 14), 28, Color.WHITE)
-	_label_temps = creer_label(hud, Vector2(1160, 12), 34, Color.WHITE)
-	for label in [_label_consigne, _label_temps]:
-		label.add_theme_constant_override("outline_size", 8)
-		label.add_theme_color_override("font_outline_color", Color("2B2B33"))
+
+	var titre_panel := Panel.new()
+	titre_panel.position = Vector2(20, 14)
+	titre_panel.size = Vector2(370, 44)
+	var titre_style := StyleBoxFlat.new()
+	titre_style.bg_color = Color("F4EBD9")
+	titre_style.border_color = Color("30483F")
+	titre_style.set_border_width_all(3)
+	titre_style.set_corner_radius_all(0)
+	titre_panel.add_theme_stylebox_override("panel", titre_style)
+	hud.add_child(titre_panel)
+	var titre := creer_label(titre_panel, Vector2(10, 8), 12, Color("263B34"))
+	titre.text = "1. LE LABYRINTHE VERDOYANT"
+
+	var temps_panel := Panel.new()
+	temps_panel.position = Vector2(555, 14)
+	temps_panel.size = Vector2(170, 44)
+	temps_panel.add_theme_stylebox_override("panel", titre_style)
+	hud.add_child(temps_panel)
+	_label_temps = creer_label(temps_panel, Vector2(18, 8), 16, Color("B45D4C"))
+
+	var progression_noms := ["labyrinthe", "sable", "enigmes"]
+	for i in 3:
+		var slot := Panel.new()
+		var slot_style := StyleBoxFlat.new()
+		slot_style.bg_color = Color("91C57A") if GameState.minijeu_reussi(progression_noms[i]) else Color("EAE0C8")
+		slot_style.border_color = Color("30483F")
+		slot_style.set_border_width_all(3)
+		slot_style.set_corner_radius_all(0)
+		slot.add_theme_stylebox_override("panel", slot_style)
+		slot.position = Vector2(1164 + i * 30, 27)
+		slot.size = Vector2(23, 25)
+		hud.add_child(slot)
+
+	var dialogue_panel := Panel.new()
+	dialogue_panel.position = Vector2(20, 620)
+	dialogue_panel.size = Vector2(760, 75)
+	dialogue_panel.add_theme_stylebox_override("panel", titre_style)
+	hud.add_child(dialogue_panel)
+	_label_consigne = creer_label(dialogue_panel, Vector2(18, 16), 13, Color("263B34"))
+	_label_consigne.size = Vector2(720, 48)
+	_label_consigne.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
 func _creer_zone(pos: Vector2) -> Area2D:
@@ -172,14 +210,16 @@ func _physics_process(delta: float) -> void:
 func _maj_affichage() -> void:
 	var s := ceili(temps)
 	_label_temps.text = "%d:%02d" % [s / 60, s % 60]
-	_label_temps.add_theme_color_override("font_color", Color("FF6B5A") if s <= 15 else Color.WHITE)
+	_label_temps.add_theme_color_override("font_color", Color("B45D4C") if s <= 15 else Color("263B34"))
 	_persos.queue_redraw()
 
 
 func _draw() -> void:
-	draw_rect(Rect2(ORIGINE, rect_case(PLAN[0].length() - 1, PLAN.size() - 1).end - ORIGINE), Color("E4EFC2"))
+	draw_texture_rect(Images.texture("labyrinthe_bg"), Rect2(0, 0, 1280, 720), false)
+	var haie := Images.texture("hedge_tile")
 	for r in rects_murs():
-		draw_rect(r, Color("2F4A38"))
+		# L'habillage suit les rectangles issus du PLAN existant : aucune collision ni case ne change.
+		draw_texture_rect(haie, r, false)
 
 
 func _dessiner_persos() -> void:
