@@ -4,6 +4,9 @@ extends Control
 
 func _ready() -> void:
 	AudioManager.jouer("fanfare")
+	# La partie est terminée : plus de reprise automatique.
+	Sauvegarde.supprimer(Sauvegarde.AUTO)
+	Sauvegarde.oublier_lieu()
 	$Rejouer.pressed.connect(_rejouer)
 	$Quitter.pressed.connect(_quitter)
 

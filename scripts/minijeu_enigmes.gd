@@ -114,7 +114,7 @@ func repondre(i: int) -> void:
 	if numero >= ENIGMES.size():
 		_liberer()
 	else:
-		await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(0.8, false).timeout
 		_en_pause = false
 		_afficher_enigme()
 

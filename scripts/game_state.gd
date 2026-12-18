@@ -21,6 +21,8 @@ var point_arrivee := ""
 var lieu_retour := ""
 ## Nom du minijeu en cours (fixé par le lieu avant le lancement).
 var minijeu_en_cours := ""
+## Position exacte du joueur à la reprise d'une sauvegarde (INF = aucune).
+var position_reprise := Vector2.INF
 
 
 func _ready() -> void:
@@ -115,6 +117,7 @@ func reinitialiser() -> void:
 	point_arrivee = ""
 	lieu_retour = ""
 	minijeu_en_cours = ""
+	position_reprise = Vector2.INF
 
 
 ## Définit les touches par code : flèches, ZQSD/WASD (position physique des

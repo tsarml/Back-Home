@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Back Home"
-run/main_scene="res://scenes/carte.tscn"
+run/main_scene="res://scenes/menu_principal.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
@@ -24,6 +24,8 @@ GameState="*res://scripts/game_state.gd"
 AudioManager="*res://scripts/audio_manager.gd"
 Transition="*res://scripts/transition.gd"
 Dialogue="*res://scripts/dialogue.gd"
+Sauvegarde="*res://scripts/sauvegarde.gd"
+MenuPause="*res://scripts/menu_pause.gd"
 
 [display]
 

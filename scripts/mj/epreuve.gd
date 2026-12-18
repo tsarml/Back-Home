@@ -57,7 +57,7 @@ func echouer(raison: String, image := "") -> void:
 		texte.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		texte.text = raison + "\\nOn recommence..."
 
-	await get_tree().create_timer(DUREE_ECHEC).timeout
+	await get_tree().create_timer(DUREE_ECHEC, false).timeout
 	couche.queue_free()
 	recommencer()
 	bloque = false
