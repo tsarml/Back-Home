@@ -7,14 +7,16 @@ extends CanvasLayer
 ##
 ## Les répliques se modifient dans dialogues/dialogues.json, sans toucher au code.
 ##
-## Langue : le bouton FR / MLG de la boîte lit, dans chaque dialogue du JSON, les champs facultatifs
-##   "nom_mlg" et "lignes_mlg" (même nombre de lignes que "lignes").
-## Une réplique sans version malagasy reste en français.
+## Langue : le bouton FR / MLG de la boîte lit dialogues/dialogues_mg.json.
+##   Mêmes identifiants et même nombre de lignes que dialogues.json.
+##   Seuls "nom" et "lignes" y sont lus : les effets (objet, drapeau) viennent toujours du fichier français.
+##   Une réplique ou un dialogue sans version malagasy reste en français.
 ## Passer : le bouton « Passer » (ou Échap) ferme le dialogue en appliquant ses effets (objet, drapeau).
 
 signal dialogue_fini
 
 const FICHIER := "res://dialogues/dialogues.json"
+const FICHIER_MG := "res://dialogues/dialogues_mg.json"
 const POLICE_PIXEL: Font = preload("res://assets/fonts/PixelMonoFallback.ttf")
 const INTERVALLE_MARMONNEMENT := 0.12
 const FICHIER_REGLAGES := "user://reglages_dialogue.cfg"
@@ -25,6 +27,7 @@ var actif := false
 var langue := "fr"
 
 var _donnees: Dictionary = {}
+var _donnees_mg: Dictionary = {}
 var _lignes: Array = []
 var _lignes_mlg: Array = []
 var _nom_mlg := ""
@@ -53,7 +56,10 @@ func jouer(id: String) -> void:
 		push_warning("Dialogue introuvable : " + id)
 		return
 	var d: Dictionary = _donnees[id]
-	await _jouer_donnees(d.get("nom", ""), d.get("lignes", []), d, str(d.get("nom_mlg", "")), d.get("lignes_mlg", []))
+	var mg: Dictionary = _donnees_mg.get(id, {})
+	if mg.has("lignes") and mg["lignes"].size() != d.get("lignes", []).size():
+		push_warning("dialogues_mg.json : « %s » n'a pas le même nombre de lignes que le français." % id)
+	await _jouer_donnees(d.get("nom", ""), d.get("lignes", []), d, str(mg.get("nom", "")), mg.get("lignes", []))
 
 
 func dire(nom: String, texte: String) -> void:
@@ -216,15 +222,20 @@ func _terminer() -> void:
 
 
 func _charger() -> void:
-	if not FileAccess.file_exists(FICHIER):
-		push_warning("Fichier de dialogues introuvable : " + FICHIER)
-		return
-	var fichier := FileAccess.open(FICHIER, FileAccess.READ)
+	_donnees = _lire_json(FICHIER)
+	_donnees_mg = _lire_json(FICHIER_MG)
+
+
+func _lire_json(chemin: String) -> Dictionary:
+	if not FileAccess.file_exists(chemin):
+		push_warning("Fichier de dialogues introuvable : " + chemin)
+		return {}
+	var fichier := FileAccess.open(chemin, FileAccess.READ)
 	var resultat = JSON.parse_string(fichier.get_as_text())
 	if resultat is Dictionary:
-		_donnees = resultat
-	else:
-		push_error("dialogues.json est invalide : vérifiez les virgules et les guillemets.")
+		return resultat
+	push_error(chemin.get_file() + " est invalide : vérifiez les virgules et les guillemets.")
+	return {}
 
 
 func _construire() -> void:
