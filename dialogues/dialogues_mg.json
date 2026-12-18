@@ -1,209 +1,207 @@
 {
   "carte_intro": {
-    "nom": "Mpitantara",
-    "lignes": [
-      "Efa ora maro izao no nilatsahan'ny orana teo amin'ny zaridaina.",
-      "Mifofofofo mafy ny rivotra ka mihovotrovotra ny sampan-kazo.",
-      "Misy olona kely iray voatariky ny ranon'orana.",
-      "Rehefa avy nianjera  izy dia nitontona mafy teo am-pototry ny hazo i Oryn.",
-      "Oryn : Aïe... Ny lohako !",
-      "Oryn : Fa aiza aho zany ?",
-      "Oryn : Dada aaa? Neny aaa ? Aiza ianareo ?",
-      "Nijery ny manodidina azy izy. Toerana tsy fantany mihitsy ity.",
-      "Oryn : Tsy ity ilay zaridainanay...",
-      "Oryn : Tsy maintsy mitady ny lalana hody aho.",
-      "Nisy nikikika re avy teo afovoan'ny ahitra avo.",
-      "Oryn : Ha ? Misy olona ve ao ?",
-      "Mivezivezy amin'ny zana-tsipìka na ZQSD. Tsindrio E raha te hifanerasera."
-    ]
+	"nom": "Mpitantara",
+	"lignes": [
+	  "Efa ora maro no nilatsahan'ny orana tao an-jaridaina.",
+	  "Mifofofofo mafy ny rivotra ka mihovotrovotra ny sampan-kazo.",
+	  "Nisy zavatra kely iray nentin'ny rano nikoriana.",
+	  "Rehefa avy nianjera lavitra i Oryn, dia nidona mafy tamin'ny hazo iray.",
+	  "Oryn : Aïe... Marary ny lohako !",
+	  "Oryn : Fa aiza moa aho izao ?",
+	  "Oryn : Dada ? Neny ? Aiza ianareo ?",
+	  "Nijery ny manodidina azy izy, saingy tsy fantany mihitsy io toerana io.",
+	  "Oryn : Tsy ity ilay zaridainanay...",
+	  "Oryn : Tsy maintsy mitady ny lalana mody aho.",
+	  "Nisy feo hafahafa re teny afovoan'ny ahitra avo.",
+	  "Oryn : Ha ? Misy olona ve ao ?",
+      "Mivezivezy amin'ny alalan'ny zana-tsipìka na ny fanalahidy ZQSD. Tsindrio E raha te hifanerasera."
+	]
   },
   "laby_arrivee": {
-    "nom": "Mpitantara",
-    "lignes": [
-      "Nanatona ny ahitra avo i Oryn.",
-      "Nisy labirinta goavana teo anoloany.",
-      "Avo dia avo ny ahitra ka saika manafina tanteraka ny lalana.",
-      "Toa nisy Neny Sahona nitomany avy tao anatiny.",
-      "Oryn : Misy mitomany ve ?",
-      "Oryn : Angamba tokony hijery aho.",
-      "Nisy sahona toa niandry teo akaikin'ny fidirana.",
-      "Oryn : Manao ahoana ? Maninona ianao ?"
-    ]
+	"nom": "Mpitantara",
+	"lignes": [
+	  "Nanatona ireo ahitra avo i Oryn.",
+	  "Nahita saha midadasika feno lalantsara mifampitohy izy.",
+	  "Avo dia avo ny ahitra ka saika manafina tanteraka ny lalana.",
+	  "Toa nisy feon-jaza nitomany avy tao anatiny.",
+	  "Oryn : Misy mitomany ve ao ?",
+	  "Oryn : Angamba tokony hijery aho.",
+	  "Nisy sahona iray toa niandry teo akaikin'ny fidirana.",
+      "Oryn : Manao ahoana ? Misy olana ve ?"
+	]
   },
   "frog": {
-    "nom": "Mama Frog",
-    "lignes": [
-      "Oay ! Farany misy olona ihany !",
-      "Very ny zanako kely Rakoto !",
-      "Nentin'ny orana izy raha mbola nitady fialofana izahay.",
-      "Efa notadiaviko hatraiza hatraiza izy, saingy tsy hitako mihitsy.",
-      "Tokony ho any amin'ireny ahitra avo ireny izy.",
-      "Tena manahy mafy aho...",
-      "Ahoana raha nisy zavatra nanjo azy ?",
-      "Mbola kely dia kely izy ka tsy mahavita tena irery.",
-      "Ry mpandeha kely, mba afaka manampy ahy ve ianao ?",
-      "Oryn : Mazava ho azy ! Hiezaka hitady azy aho.",
-      "Misaotra anao, tena tsara fanahy ianao !",
-      "Fa mitandrema, fa tena mamitaka ity labirinta ity.",
-      "Manana iray minitra sy telopolo segondra ianao hitadiavana azy.",
-      "Mankanesa eo amin'ny toerana misy soratra hoe « Défi » hanombohana ny fikarohana.",
+	"nom": "Renin'i Sahona",
+	"lignes": [
+	  "Oay ! Farany ihany, misy olona tonga !",
+	  "Very ny zanako kely, Rakoto !",
+	  "Nentin'ny ranonorana izy raha mbola nitady fialofana izahay.",
+	  "Efa notadiaviko hatraiza hatraiza izy, saingy tsy hitako mihitsy.",
+	  "Angamba any amin'ireo ahitra avo ireo izy.",
+	  "Tena manahy mafy aho...",
+	  "Ahoana raha nisy zavatra nanjo azy ?",
+	  "Mbola kely dia kely izy ka tsy afaka miaro tena irery.",
+	  "Ry zazavavy mpandeha, mba afaka manampy ahy ve ianao ?",
+	  "Oryn : Mazava ho azy ! Hiezaka hitady azy aho.",
+	  "Misaotra anao, tena tsara fanahy ianao !",
+	  "Nefa mitandrema tsara, fa mamitaka be ity toerana ity.",
+	  "Manana iray minitra sy telopolo segondra ianao hitadiavana ny zanako.",
+	  "Mankanesa eo amin'ny tsangambato misy soratra hoe « Défi » mba hanombohana ny fikarohana.",
       "Eto aho no hiandry anao. Mba avereno amiko i Rakoto, azafady !"
-    ]
+	]
   },
   "frog_apres": {
-    "nom": "Mama Frog",
-    "lignes": [
-      "Rakoto ! Ry Rakoto zanako !",
-      "Oay, tena maivamaivana aho izao !",
-      "Nihevitra aho fa tsy hahita anao intsony.",
-      "Rakoto, TSY ILAIKO MANDEHA LAVITRA NTSONY IANAO!",
-      "Misaotra indrindra anao, ry mpandeha kely.",
-      "Tena nanampy anay be ianao.",
-      "Oryn : Faly aho fa nahita azy indray.",
-      "Angamba reraka ianao taorian'iny fikarohana iny.",
-      "Tiako homena zavatra ianao ho fisaorana anao.",
-      "Indro misy sarintany mampiseho ny lalana mankany amin'ny zaridaina manaraka.",
-      "Mety hanampy anao amin'ny dianao izany.",
-      "Fa mitandrema : tena mampidi-doza ny lalana manaraka.",
-      "Oryn : Misaotra indrindra ! Tena ilaina amiko izany."
-    ],
-    "donne_objet": "Sarintany",
-    "pose_drapeau": "a_carte"
+	"nom": "Renin'i Sahona",
+	"lignes": [
+	  "Rakoto ! Ry Rakoto zanako !",
+	  "Oay ! Maivamaivana tokoa ny foko !",
+	  "Natahotra aho sao tsy hahita anao intsony.",
+	  "Rakoto, aza mandehandeha lavitra intsony toy izao !",
+	  "Misaotra indrindra anao, ry zazavavy kely.",
+	  "Tena nanampy anay tokoa ianao.",
+	  "Oryn : Faly aho fa afaka nahita azy.",
+	  "Angamba reraka ianao taorian'io fikarohana io.",
+	  "Tiako homena zavatra ho valin-kasasarana ianao.",
+	  "Indro misy sarintany mampiseho ny lalana mankany amin'ny zaridaina manaraka.",
+	  "Mety hanampy anao amin'ny fanohizana ny dianao izany.",
+	  "Nefa mitandrema : tena mampidi-doza ny lalana manaraka.",
+      "Oryn : Misaotra indrindra ! Tena ilaiko mihintsy ity"
+	],
+	"donne_objet": "Sarintany",
+	"pose_drapeau": "a_carte"
   },
   "sable_arrivee": {
-    "nom": "Mpitantara",
-    "lignes": [
-      "Nanohy ny diany i Oryn noho ny fanampian'ilay sarintany.",
-      "Rehefa avy nandeha nandritra ny fotoana kelikely izy dia nanomboka nanotika.",
-      "Oryn : Oh... Tena noana aho.",
-      "Nahita saha fasika goavana teo anoloany izy.",
-      "Saingy toa nisy zavatra hafahafa tamin'io toerana io.",
-      "Nihetsiketsika moramora ny tany, toy ny hoe miaina.",
-      "Oryn : Toa tsy fasika tsotra izao ity...",
+	"nom": "Mpitantara",
+	"lignes": [
+	  "Nanohy ny diany i Oryn sady nampiasa ilay sarintany.",
+	  "Rehefa avy nandeha an-tongotra nandritra ny minitra vitsivitsy izy, dia nanomboka naneno ny kibony.",
+	  "Oryn : Oh... Noana be aho.",
+	  "Nahita saha midadasika feno fasika teo anoloany izy.",
+	  "Saingy nisy zavatra hafahafa tao.",
+	  "Nihetsiketsika moramora ny tany, toy ny hoe miaina.",
+	  "Oryn : Toa tsy fasika mahazatra ity...",
       "Nisy bibikely kely nanatona azy."
-    ]
+	]
   },
   "vitsika": {
-    "nom": "Vitsika",
-    "lignes": [
-      "Hey ! Ianao ery !",
-      "Toa very tanteraka ianao.",
-      "Oryn : Mitady toerana hahazoako sakafo aho. Fantatrao ve izay haleha ?",
-      "Mazava ho azy ! Any ampitan'io saha io no misy ny tranon'ny fianakaviana Rabitro.",
-      "Matetika izy ireo no mandray tsara ireo mpandeha noana.",
-      "Oryn : Tena marina ve ? Vaovao mahafaly izany !",
-      "Fa alohan'ny hifalianao dia jereo aloha izay eo anoloanao.",
-      "Feno fasika mitsentsitra ity saha ity.",
-      "Raha diso toerana no hanitsahanao dia hilentika avy hatrany ianao.",
-      "Oryn : Avy hatrany ve ?!",
-      "Eny ! Tsy afa-manohatra.",
-      "Tsy maintsy hiampita ianao amin'ny fitsambikinana eo ambonin'ireo toerana azo antoka.",
-      "Isaky ny laharana dia misy lalana roa azonao isafidianana : ankavia na ankavanana.",
-      "Fa tandremo, lalana iray ihany no azo antoka.",
-      "Manana sarintany mampiseho ny lalana tokony haleha aho.",
-      "Indray mandeha monja no azonao jerena izany.",
-      "Koa tadidio tsara ny dingana tsirairay !",
-      "Oryn : Indray mandeha monja ? Tsy maintsy mifantoka tsara aho...",
-      "Izay mihitsy ! Aza variana.",
-      "Mankanesa eo amin'ny toerana misy soratra hoe « Défi » rehefa vonona ianao."
-    ]
+	"nom": "Vitsika",
+	"lignes": [
+	  "Manaona !",
+	  "Toa very tanteraka ianao.",
+	  "Oryn : Mitady toerana hahazoana sakafo aho. Fantatrao ve izay toerana azoko aleha ?",
+	  "Eny ary ! Eo ampitan'io saha io no misy ny tranon'ny fianakaviana Bitro.",
+	  "Matetika izy ireo no mandray tsara ireo mpandeha noana.",
+	  "Oryn : Tena izany ve ? Vaovao mahafaly izany !",
+	  "Alohan'ny hifalianao anefa, jereo tsara ny eo anoloanao.",
+	  "Feno fasika mitsentsitra ity saha ity.",
+	  "Raha diso toerana no itsahinao, dia hilentika avy hatrany ianao.",
+	  "Oryn : Avy hatrany ve ?!",
+	  "Eny !",
+	  "Tsy maintsy miampita ianao amin'ny alalan'ny fitsambikinana eo ambonin'ireo lampihazo.",
+	  "Isaky ny andalana dia misy lalana roa azonao isafidianana : ny ankavia na ny ankavanana.",
+	  "Nefa mitandrema, fa iray ihany amin'ireo no azo antoka.",
+	  "Manana sarintany mampiseho ny lalana tokony haleha aho.",
+	  "Indray mandeha monja ianao no afaka mijery azy.",
+	  "Koa tadidio tsara ny dingana tsirairay !",
+	  "Oryn : Indray mandeha monja ? Tsy maintsy mifantoka tsara aho...",
+	  "Izany mihitsy ! Aza variana amin-javatra hafa.",
+      "Mankanesa eo amin'ny tsangambato misy soratra hoe « Défi » rehefa vonona ianao."
+	]
   },
   "rabbit": {
-    "nom": "Famille Rabbit",
-    "lignes": [
-      "Oay ! Manao ahoana, ry mpandeha kely !",
-      "Nahavita niampita ilay saha fasika ve ianao ?",
-      "Oryn : Eny ! Saingy tsy maintsy miaiky aho fa natahotra be.",
-      "Tena sahy ianao tamin'io  !",
-      "Azo antoka fa reraka ianao rehefa avy nandeha lavitra toy izany.",
-      "Ary eno fa mitady sakafo koa ny kibonao.",
-      "Oryn : Raha ny marina dia tena noana aho !",
-      "Dia tonga amin'ny toerana mety indrindra ianao !",
-      "Midira ary, manana sakafo sy zavatra tsara horaisina vahiny izahay.",
-      "Mipetraha ary mialà sasatra.",
-      "Afaka mihinana araka izay tianao ianao.",
-      "Oryn : Tena tsara fanahy ianareo !"
-    ]
+	"nom": "Fianakaviana Bitro",
+	"lignes": [
+	  "Oay ! Manaona, ry zazavavy mpandeha !",
+	  "Vitanao ve ny niampita ilay saha feno fasika ?",
+	  "Oryn : Eny ! Saingy tsy maintsy miaiky aho fa tena natahotra.",
+	  "Tena sahy tokoa ianao tamin'ny fiampitana !",
+	  "Azo antoka fa reraka be ianao taorian'izao dia lavitra izao.",
+	  "Ary azo antoka koa fa efa mitady sakafo ny kibonao.",
+	  "Oryn : Raha ny marina dia noana be aho !",
+	  "Dia tonga amin'ny toerana mety indrindra ianao !",
+	  "Midira ary, fa manana sakafo ampy handraisana vahiny kely izahay.",
+	  "Mipetraha ary mialà sasatra.",
+	  "Afaka mihinana araka izay tianao ianao.",
+      "Oryn : Tena tsara fanahy ianareo ! Misaotra betsaka.."
+	]
   },
   "rabbit_apres": {
-    "nom": "Famille Rabbit",
-    "lignes": [
-      "Nankafizinao ve ilay sakafo ?",
-      "Oryn : Tena matsiro ilay izy ! Misaotra indrindra !",
-      "Toa salama kokoa ianao izao.",
-      "Saingy misy zavatra tokony hampitandremanay anao.",
-      "Misy lakan-drivotra tranainy eo amin'ny lalana halehanao.",
-      "Misy hala hafahafa namelatra tranon-kala tao anatiny.",
-      "Bitsy no anarany.",
-      "Tsy dia tia vahiny loatra izy.",
-      "Oryn : Hala ve ? Manantena aho fa tsy dia lehibe loatra izy...",
-      "Voalaza fa tsy mamela olona handalo maimaim-poana izy.",
-      "Tiany ny mametraka ankamantatra amin'ireo mpandeha.",
-      "Ary loza ho an'izay manome valiny diso !",
-      "Oryn : KIIIIIIIIIII... Hala tia mametraka fanontaniana.",
-      "Mitandrema ary mieritrereta tsara alohan'ny hamaliana.",
-      "Mirary soa anao amin'ny dianao manaraka izahay !",
-      "Oryn : Misaotra tamin'ny sakafo sy ny torohevitra. Hanohy ny diako aho."
-    ],
-    "pose_drapeau": "a_mange"
+	"nom": "Fianakaviana Bitro",
+	"lignes": [
+	  "Tsara ve ilay sakafo ?",
+	  "Oryn : Tena matsiro ilay izy ! Misaotra indrindra !",
+	  "Toa efa salama kokoa ianao izao.",
+	  "Saingy misy zavatra tokony hampitandremanay anao.",
+	  "Eo amin'ny lalana halehanao dia misy lakandrano fampidiran-drivotra tranainy.",
+	  "Nisy hala hafahafa nanorina tranon-kala tao anatiny.",
+	  "Bitsy no anarany.",
+	  "Tsy dia tia vahiny loatra izy.",
+	  "Oryn : Hala ve ? Manantena aho fa tsy dia lehibe loatra izy...",
+	  "Voalaza fa tsy mamela olona handalo maimaim-poana izy.",
+	  "Tiany dia ny mametraka ankamantatra amin'ireo mpandeha.",
+	  "Ary loza ho an'izay diso valiny !",
+	  "Oryn : Zany ve?",
+	  "Eny ! Mitandrema ary mieritrereta tsara alohan'ny hamalianao.",
+	  "Mirary soa anao amin'ny dianao manaraka izahay !",
+      "Oryn : Misaotra tamin'ny sakafo sy ny fampitandremana. Hanohy ny diako aho."
+	],
+	"pose_drapeau": "a_mange"
   },
   "conduit_arrivee": {
-    "nom": "Mpitantara",
-    "lignes": [
-      "Nanohy ny diany i Oryn ary tonga teo anoloan'ny lakan-drivotra tranainy iray.",
-      "Saika rakotry ny tranon-kala tanteraka ny fidirana.",
-      "Oryn : Eto àry no misy an'ilay hala resahin'izy ireo...",
-      "Nanatona tamim-pitandremana izy mba hijery ilay lalana.",
-      "Saingy tampoka teo dia nisy tranon-kala matevina niraikitra tamin'ny akanjony.",
-      "Oryn : Hey ! Inona ity ?!",
-      "Niezaka nihetsika izy, saingy tsy afa-nihetsika intsony ny tanany sy ny tongony.",
-      "Nisy aloka nidina moramora avy teo amin'ny valindrihana.",
-      "Nisy hala goavana niseho teo anoloany."
-    ]
+	"nom": "Mpitantara",
+	"lignes": [
+	  "Nanohy ny diany i Oryn ary tonga teo anoloan'ny lakandrano fampidiran-drivotra tranainy iray.",
+	  "Saika rakotra tranon-kala tanteraka ny vavahady fidirana.",
+	  "Oryn : Eto àry no misy an'ilay hala malaza...",
+	  "Nanatona tamim-pitandremana izy mba hijery ilay lalana.",
+	  "Tampoka teo anefa dia nisy tranon-kala matevina niraikitra tamin'ny fitafiany.",
+	  "Oryn : Oay ! Inona ity ?!",
+	  "Niezaka nihetsika izy, saingy tsy afaka nampihetsika ny tanany sy ny tongony.",
+	  "Nisy aloka nidina moramora avy teo amin'ny valindrihana.",
+      "Niseho teo anoloany ny hala iray goavam-be."
+	]
   },
   "bitsi": {
-    "nom": "Bitsi",
-    "lignes": [
-      "Sakafo, sakafo, sakafo...",
-      "Mpitsidika kely voafandrika ao amin'ny tranon-kalako !",
-      "Efa ela aho no tsy nanana vahiny toy izao.",
-      "Ohatra matsiro ianao zany an?",
-      "Oryn : Andraso ! Tsy fihinana aho !",
-      "Tena marina ve ? Fa toa matsiro ihany ianao.",
-      "Saingy tiako ny milalao aloha vao mihinana.",
-      "Ndao hifanaraka.",
-      "Ankamantatra telo. Fotoana telo hanaporofoanao ny faharanitan-tsainao.",
-      "Tsy maintsy misafidy ny valiny marina ianao isaky ny mandeha.",
-      "Diso indray mandeha monja dia ianao no ho sakafoko manaraka.",
-      "Oryn : Ankamantatra telo ? Izay ihany ve ?",
-      "Aza matoky tena loatra, ry sahisahy kely.",
-      "Tsy manome fanindroany mihitsy aho.",
-      "Koa vonona hilalao ve ianao ?",
-      "Oryn : Tsy dia manana safidy loatra aho... Andao ary."
-    ]
+	"nom": "Bitsy",
+	"lignes": [
+	  "Indro, indro, indro...",
+	  "Mpitsidika kely voafandrika ao anaty tranon-kalako !",
+	  "Efa ela aho no tsy nanana vahiny niaraka tamiko.",
+	  "Oryn : Andraso kely ! Tsy azo hanina aho !",
+	  "Tena izany ve ? Kanefa toa tena matsiro ianao.",
+	  "Tiako anefa ny milalao kely alohan'ny hihinanako.",
+	  "Hanolo-kevitra fifanarahana kely aminao aho.",
+	  "Ankamantatra telo. Fotoana telo hanehoanao ny fahaizanao misaina.",
+	  "Tsy maintsy misafidy ny valiny marina ianao isaky ny ankamantatra.",
+	  "Raha vao diso indray mandeha ianao, dia ianao no ho sakafo manaraka ho ahy.",
+	  "Oryn : Ankamantatra telo ? Izay ihany ve ?",
+	  "Aza matoky tena loatra",
+	  "Tsy manome fahafahana fanindroany mihitsy aho.",
+	  "Koa vonona hilalao ve ianao ?",
+      "Oryn : Tsy dia manan-tsafidy loatra aho... Alefaso ary."
+	]
   },
   "bitsi_apres": {
-    "nom": "Bitsi",
-    "lignes": [
-      "OAY ?! To valinao marina daholo ?!",
-      "Tsy azo inoana... Tena nahavita izany ianao.",
-      "Tsy maintsy ekeko fa marani-tsaina kokoa noho izay noeritreretiko ianao.",
-      "Loza ho ahy... Eny ary, hovahako ianao.",
-      "Fa aza mieritreritra hoe noho ny fitiavako anao no anaovako izany !",
-      "Oryn : Tsy hijanona eto na iray minitra fanampiny aza aho !",
-      "Afaka manaraka ity lakan-drivotra ity hatramin'ny farany ianao.",
-      "Mankany amin'ny varavarana tranainy iray izy io.",
-      "Raha mitady ny lalana hody ianao dia any no lalana tokony halehanao.",
-      "Oryn : Ny tranoko ? Midika ve izany fa efa akaiky aho ?",
-      "Mandehana izao, mialà amin'ny tranon-kalako !",
-      "Oryn : Misaotra; tompoko.",
-      "Rehefa afaka tamin'i Bitsy i Oryn dia nanohy ny diany nankany amin'ilay varavarana.",
-      "Fantany avy hatrany ilay toerana.",
-      "Oryn : Ity... ity no tranoko !",
-      "Oryn : Dada ! Neny ! Tafody aho !",
-      "Taorian'iny dia lavitra iny dia tafaverina tany amin'ny fianakaviany ihany i Oryn.",
-      "ANGANO ANGANO ARIRA ARIRA IZAHAY MITANTARA ,IANAREO MIHAINO"
-    ],
-    "pose_drapeau": "fin_jeu"
+	"nom": "Bitsy",
+	"lignes": [
+	  "Inona ?! Valiny telo marina ?!",
+	  "Tsy azo inoana izany... Tena vitanao tokoa.",
+	  "Tsy maintsy ekeko fa marani-tsaina kokoa noho izay noheveriko ianao.",
+	  "Grr... Eny ary, hovahako ianao.",
+	  "Saingy aza mieritreritra fa noho ny hatsaram-poko no anaovako izany !",
+	  "Oryn : Tsy hijanona eto na iray minitra aza aho !",
+	  "Afaka manohy mamakivaky ity lakandrano ity hatrany amin'ny farany ianao.",
+	  "Mankany amin'ny varavarana tranainy iray izy io.",
+	  "Raha mitady ny lalana hiverenana any an-tranonao ianao, dia any no tokony halehanao.",
+	  "Oryn : Ny tranoko ? Midika ve izany fa efa akaiky aho ?",
+	  "Oryn : Misaotra oh...",
+	  "Rehefa tafatsoaka tamin'i Bitsy i Oryn, dia nanohy ny diany nankany amin'ilay varavarana.",
+	  "Fantany avy hatrany ilay toerana.",
+	  "Oryn : Ity... ity ny tranonay ?!",
+	  "Oryn : Dada ! Neny ! Tafaverina aho !",
+	  "Taorian'io dia lavitra sy feno zava-niainana io, dia tafahaona tamin'ny fianakaviany indray i Oryn.",
+      "FARANY"
+	],
+	"pose_drapeau": "fin_jeu"
   }
 }

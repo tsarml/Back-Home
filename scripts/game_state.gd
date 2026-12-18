@@ -89,7 +89,13 @@ func a_objet(nom: String) -> bool:
 ## "minijeu_<nom>_reussi" quand le défi est réussi.
 func enregistrer_minijeu(nom: String, reussi: bool, score: int) -> void:
 	var deja_reussi := minijeu_reussi(nom)
-	minijeux[nom] = {"reussi": reussi or deja_reussi, "score": score}
+	# On garde le meilleur score d'une réussite : un échec ne l'efface pas.
+	var meilleur := 0
+	if minijeux.has(nom):
+		meilleur = minijeux[nom]["score"]
+	if reussi:
+		meilleur = maxi(meilleur, score)
+	minijeux[nom] = {"reussi": reussi or deja_reussi, "score": meilleur}
 	if reussi:
 		poser_drapeau(drapeau_minijeu(nom))
 

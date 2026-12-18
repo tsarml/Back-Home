@@ -12,11 +12,14 @@ const HAUTEUR_CASE := 74.0
 @export_range(3, 8) var nombre_etapes := 6
 @export var duree_carte := 6.0
 @export var duree_saut := 0.35
+## Score : 100 points, moins ce nombre à chaque chute dans le sable (minimum 20).
+@export var points_par_chute := 20
 ## Coché : un nouveau chemin est tiré après chaque mort.
 @export var nouveau_chemin_apres_echec := true
 
 var chemin: Array[int] = []
 var etape := 0          # nombre de cases franchies
+var chutes := 0         # nombre de fois où Oryn est tombée
 var carte_utilisee := false
 var carte_visible := false
 var en_saut := false
@@ -116,6 +119,7 @@ func _animer_saut(cible: Vector2) -> void:
 ## Détection de la case d'atterrissage.
 func _atterrir(cote: int) -> void:
 	if cote != chemin[etape]:
+		chutes += 1
 		AudioManager.jouer("plouf")
 		var t := create_tween()
 		t.tween_property(self, "_enfoncement", 1.0, 0.5)
@@ -127,7 +131,7 @@ func _atterrir(cote: int) -> void:
 	_maj_texte()
 	if etape >= nombre_etapes:
 		await _animer_saut(ARRIVEE)
-		reussir(etape)
+		reussir(maxi(20, 100 - chutes * points_par_chute))
 	else:
 		en_saut = false
 
