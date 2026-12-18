@@ -27,7 +27,7 @@ func terminer(reussi: bool, score: int) -> void:
 	GameState.enregistrer_minijeu(nom, reussi, score)
 	fini.emit(reussi, score)
 	_afficher_resultat(reussi, score)
-	await get_tree().create_timer(1.6).timeout
+	await get_tree().create_timer(1.6, false).timeout
 	if reussi and nom == "enigmes":
 		GameState.minijeu_en_cours = ""
 		Transition.aller_vers("res://scenes/fin_jeu.tscn")

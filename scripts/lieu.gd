@@ -39,6 +39,7 @@ func _ready() -> void:
 		get_node("Borne").active.connect(lancer_minijeu)
 	GameState.objet_ajoute.connect(_on_objet_ajoute)
 	GameState.drapeau_pose.connect(_on_progression_changee)
+	Sauvegarde.sauvegarde_auto()
 	_sequence_arrivee()
 
 
@@ -77,6 +78,10 @@ func _placer_joueur() -> void:
 	elif has_node("Depart"):
 		joueur.position = get_node("Depart").position
 	GameState.point_arrivee = ""
+	# Reprise d'une sauvegarde : on remet le joueur à l'endroit exact.
+	if GameState.position_reprise != Vector2.INF:
+		joueur.position = GameState.position_reprise
+		GameState.position_reprise = Vector2.INF
 
 
 func _creer_murs() -> void:
