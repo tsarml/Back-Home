@@ -55,7 +55,7 @@ func echouer(raison: String, image := "") -> void:
 		var texte := creer_label(couche, Vector2(0, 300), 24, Color("F4EBD9"))
 		texte.size = Vector2(1280, 120)
 		texte.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		texte.text = raison + "\\nOn recommence..."
+		texte.text = raison + "Réessaie encore..."
 
 	await get_tree().create_timer(DUREE_ECHEC).timeout
 	couche.queue_free()

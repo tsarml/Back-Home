@@ -13,6 +13,9 @@ const ORIGINE := Vector2(58, 74)
 
 @export var temps_limite := 90.0
 @export var vitesse := 150.0
+## Coché : on ne voit qu'autour d'Oryn. Décoché : labyrinthe entièrement éclairé.
+@export var brouillard := true
+@export var rayon_vision := 110.0
 
 var temps := 0.0
 var tetard_trouve := false
@@ -242,3 +245,6 @@ func _dessiner_persos() -> void:
 		Images.poser(_persos, "tetard", pos_tetard + Vector2(0, sin(temps * 6.0) * 2), 34)
 	var saut := absf(sin(_phase)) * 2.0
 	Images.poser(_persos, _pose, oryn.position + Vector2(0, -7 - saut), 36)
+	if brouillard:
+		# Anneau très épais : tout ce qui dépasse le rayon de vision est caché.
+		_persos.draw_arc(oryn.position, rayon_vision + 900.0, 0, TAU, 160, Color(0.12, 0.2, 0.14), 1800.0)
