@@ -5,19 +5,24 @@ EQUIPE
 - Tsara (ETU 4274)  : programmation
 - Leila (ETU 4159)  : mini-jeux et game feel
 - Paolah (ETU 4259) : graphisme, interface et son
-- Direction et narration (GDD, scénario, journal de décisions) : ETU 4159, 4259 et 4274
+- Direction et narration : Leila (ETU 4159), Paolah (ETU 4259) et Tsara (ETU 4274)
+- GDD, scénario et journal de décisions : équipe
 
 RESSOURCES
-- Images (dossier assets/) : pack d'assets de l'équipe, responsable ETU 4259
+- Images de décors et environnements : pack d'assets de l'équipe (ETU 4259)
+- Images générées avec l'aide de Gemini (Google)
+- Personnages et illustrations : Oryn, Mama Frog, Rakoto, Vitsika, la famille Rabbits et Bitsi
+  Images générées avec l'aide de Gemini (Google)
 - Effets sonores et voix (dossier sons/) : équipe, responsable ETU 4259
-- Musique de fond : sons/musique_cozy_aventure.ogg
-    Auteur, source et licence : A COMPLETER
-- Police de caractères : assets/fonts/PixelMonoFallback.ttf
-    Auteur, source et licence : A COMPLETER
-- Moteur : Godot Engine 4.7 - licence MIT - https://godotengine.org
+- Sons générés avec l'aide de Claude (Anthropic)
+- Dialogues audio générés avec l'aide de Claude (Anthropic)
+- Musique de fond : « Cozy aventure », composée par synthèse avec l'aide de Claude (Anthropic)
+- Voix du narrateur : sons synthétisés avec l'aide de Claude (Anthropic)
+- Police de caractères : PixelMonoFallback (Anthropic), fournie avec l'aide de Claude (Anthropic)
+- Moteur de jeu : Godot Engine 4.7, licence MIT - https://godotengine.org
 
 INSPIRATIONS
-- Arrietty, Poucelina, The Legend of Zelda
+- Arrietty, Poucelina, The Legend of Zelda, Squid Game
 
-Toute ressource externe (image, son, musique, police) doit être ajoutée ici avec son auteur,
-sa source et sa licence.
+PROJET
+- ITUniversity - Design et programmation
