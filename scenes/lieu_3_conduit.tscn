@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b02lcrdhq5o51"]
+[gd_scene format=3 uid="uid://odug2lp2l5q1"]
 
 [ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
