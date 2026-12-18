@@ -1,0 +1,23 @@
+BACK HOME - Les maîtres chapardeurs
+ITUniversity - Design et programmation
+
+EQUIPE
+- Tsara (ETU 4274)  : programmation
+- Leila (ETU 4159)  : mini-jeux et game feel
+- Paolah (ETU 4259) : graphisme, interface et son
+- Direction et narration (GDD, scénario, journal de décisions) : ETU 4159, 4259 et 4274
+
+RESSOURCES
+- Images (dossier assets/) : pack d'assets de l'équipe, responsable ETU 4259
+- Effets sonores et voix (dossier sons/) : équipe, responsable ETU 4259
+- Musique de fond : sons/musique_cozy_aventure.ogg
+    Auteur, source et licence : A COMPLETER
+- Police de caractères : assets/fonts/PixelMonoFallback.ttf
+    Auteur, source et licence : A COMPLETER
+- Moteur : Godot Engine 4.7 - licence MIT - https://godotengine.org
+
+INSPIRATIONS
+- Arrietty, Poucelina, The Legend of Zelda
+
+Toute ressource externe (image, son, musique, police) doit être ajoutée ici avec son auteur,
+sa source et sa licence.
